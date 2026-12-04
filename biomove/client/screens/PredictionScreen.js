@@ -270,7 +270,11 @@ export default function PredictionScreen({ navigation }) {
 
       {/* ── Title + status ── */}
       <Text style={styles.pageTitle}>Movement Prediction</Text>
-      <Text style={styles.pageSubtitle}>Live BCI inference — no simulation</Text>
+      <Text style={styles.pageSubtitle}>
+        {mode === 'fusion'
+          ? 'Replay of held-out test recordings (offline pipeline)'
+          : 'Live BCI inference — no simulation'}
+      </Text>
 
       {/* ── Signal / connection overview (analytics-style purple card) ── */}
       <View style={styles.analyticsCard}>
