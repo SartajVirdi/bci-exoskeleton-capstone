@@ -105,6 +105,7 @@ export default function PredictionScreen({ navigation }) {
   const [headsetConnected, setHeadsetConnected] = useState(false);
 
   const sampleCountRef = useRef(0);
+  const analyzeTimeoutRef = useRef(null);   // pending "no prediction received" timer
   const [sampleHz, setSampleHz] = useState(0);
 
   // Hz counter
@@ -141,6 +142,8 @@ export default function PredictionScreen({ navigation }) {
 
     const onPrediction = async (data) => {
       if (data.stream !== mode) return;
+      clearTimeout(analyzeTimeoutRef.current);
+      analyzeTimeoutRef.current = null;
       setStreaming(false);
 
       const predLabel = mode === 'eog'
@@ -184,6 +187,9 @@ export default function PredictionScreen({ navigation }) {
     s.on('error', onError);
 
     return () => {
+      // Runs on mode change and on unmount: drop any pending analyze timeout
+      clearTimeout(analyzeTimeoutRef.current);
+      analyzeTimeoutRef.current = null;
       s.off('connect', onConnect);
       s.off('disconnect', onDisconnect);
       s.off('live_eog_data', onEog);
@@ -243,11 +249,12 @@ export default function PredictionScreen({ navigation }) {
     }
 
     // Real data is already streaming from headset → server will emit prediction_result
-    const timeout = setTimeout(() => {
+    clearTimeout(analyzeTimeoutRef.current);
+    analyzeTimeoutRef.current = setTimeout(() => {
+      analyzeTimeoutRef.current = null;
       setStreaming(false);
       setError('Timeout: no prediction received. Is the headset actively streaming?');
     }, 20000);
-    return () => clearTimeout(timeout);
   };
 
   const currentTask = EMG_TASKS.find((t) => t.key === emgTask);
