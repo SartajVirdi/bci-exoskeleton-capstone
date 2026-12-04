@@ -1,0 +1,492 @@
+{
+  "twist_MI": {
+    "classes": [
+      "Left",
+      "Right",
+      "Rest"
+    ],
+    "n_val": 3000,
+    "results": {
+      "four-branch": {
+        "balanced_accuracy": 0.5007440476190476,
+        "macro_f1": 0.4993058397768011,
+        "within_movement_balanced_accuracy": 0.5607142857142857,
+        "rest_auc": 0.7663723214285714,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.3,
+            "eeg_feat": 0.2,
+            "emg_cnn": 0.5,
+            "emg_feat": 0.0
+          },
+          "movement": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.4,
+            "emg_feat": 0.6
+          }
+        }
+      },
+      "five-branch": {
+        "balanced_accuracy": 0.5168750000000001,
+        "macro_f1": 0.5172080229357097,
+        "within_movement_balanced_accuracy": 0.5607142857142857,
+        "rest_auc": 0.7973575892857143,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.2,
+            "eeg_feat": 0.2,
+            "emg_cnn": 0.3,
+            "emg_feat": 0.0,
+            "eog_feat": 0.3
+          },
+          "movement": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.4,
+            "emg_feat": 0.6,
+            "eog_feat": 0.0
+          }
+        }
+      },
+      "eeg_cnn": {
+        "balanced_accuracy": 0.41508928571428566,
+        "macro_f1": 0.3621570136950501,
+        "within_movement_balanced_accuracy": 0.5,
+        "rest_auc": 0.6994700892857142
+      },
+      "eeg_feat": {
+        "balanced_accuracy": 0.43375,
+        "macro_f1": 0.42776088536896034,
+        "within_movement_balanced_accuracy": 0.5021428571428571,
+        "rest_auc": 0.7502102678571428
+      },
+      "emg_cnn": {
+        "balanced_accuracy": 0.34273809523809523,
+        "macro_f1": 0.17728321363417743,
+        "within_movement_balanced_accuracy": 0.5007142857142857,
+        "rest_auc": 0.5184167410714285
+      },
+      "emg_feat": {
+        "balanced_accuracy": 0.33666666666666667,
+        "macro_f1": 0.24437514401154184,
+        "within_movement_balanced_accuracy": 0.5528571428571428,
+        "rest_auc": 0.5385830357142857
+      },
+      "eog_feat": {
+        "balanced_accuracy": 0.4697321428571429,
+        "macro_f1": 0.4652679399915513,
+        "within_movement_balanced_accuracy": 0.5185714285714286,
+        "rest_auc": 0.7542651785714285
+      }
+    }
+  },
+  "twist_realMove": {
+    "classes": [
+      "Left",
+      "Right",
+      "Rest"
+    ],
+    "n_val": 2308,
+    "results": {
+      "four-branch": {
+        "balanced_accuracy": 0.6319289372286551,
+        "macro_f1": 0.6465509692102925,
+        "within_movement_balanced_accuracy": 0.7677871348935594,
+        "rest_auc": 0.8497373779046005,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.3,
+            "emg_cnn": 0.7,
+            "emg_feat": 0.0
+          },
+          "movement": {
+            "eeg_cnn": 0.4,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.2,
+            "emg_feat": 0.3
+          }
+        }
+      },
+      "five-branch": {
+        "balanced_accuracy": 0.6464686477817517,
+        "macro_f1": 0.6534828388542627,
+        "within_movement_balanced_accuracy": 0.7677891229493204,
+        "rest_auc": 0.8297949064683344,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.2,
+            "emg_feat": 0.1,
+            "eog_feat": 0.6
+          },
+          "movement": {
+            "eeg_cnn": 0.2,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.2,
+            "emg_feat": 0.3,
+            "eog_feat": 0.2
+          }
+        }
+      },
+      "eeg_cnn": {
+        "balanced_accuracy": 0.3941149832343678,
+        "macro_f1": 0.3450676406959772,
+        "within_movement_balanced_accuracy": 0.5060953789631891,
+        "rest_auc": 0.7663163765408755
+      },
+      "eeg_feat": {
+        "balanced_accuracy": 0.4545254623631186,
+        "macro_f1": 0.454670875361054,
+        "within_movement_balanced_accuracy": 0.49355074711135494,
+        "rest_auc": 0.7896555544095682
+      },
+      "emg_cnn": {
+        "balanced_accuracy": 0.5924717035681808,
+        "macro_f1": 0.5894505622230705,
+        "within_movement_balanced_accuracy": 0.7110003101366987,
+        "rest_auc": 0.794134072877154
+      },
+      "emg_feat": {
+        "balanced_accuracy": 0.5072802449625943,
+        "macro_f1": 0.5196112254905525,
+        "within_movement_balanced_accuracy": 0.7628030791007626,
+        "rest_auc": 0.7467352731078793
+      },
+      "eog_feat": {
+        "balanced_accuracy": 0.4092259223824641,
+        "macro_f1": 0.4002402646013323,
+        "within_movement_balanced_accuracy": 0.5094870020914346,
+        "rest_auc": 0.6630545146170683
+      }
+    }
+  },
+  "multigrasp_MI": {
+    "classes": [
+      "Cylindrical",
+      "Spherical",
+      "Lumbrical",
+      "Rest"
+    ],
+    "n_val": 4500,
+    "results": {
+      "four-branch": {
+        "balanced_accuracy": 0.38097416413373864,
+        "macro_f1": 0.3944165888791436,
+        "within_movement_balanced_accuracy": 0.5642222222222222,
+        "rest_auc": 0.7751192478970806,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 1.0,
+            "emg_cnn": 0.0,
+            "emg_feat": 0.0
+          },
+          "movement": {
+            "eeg_cnn": 0.2,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.7,
+            "emg_feat": 0.1
+          }
+        }
+      },
+      "five-branch": {
+        "balanced_accuracy": 0.5759822695035461,
+        "macro_f1": 0.5655895287144279,
+        "within_movement_balanced_accuracy": 0.6453968253968254,
+        "rest_auc": 0.7949167738743197,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.0,
+            "emg_feat": 0.0,
+            "eog_feat": 0.9
+          },
+          "movement": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.6,
+            "emg_feat": 0.1,
+            "eog_feat": 0.3
+          }
+        }
+      },
+      "eeg_cnn": {
+        "balanced_accuracy": 0.3324741641337386,
+        "macro_f1": 0.31747372392086015,
+        "within_movement_balanced_accuracy": 0.5428888888888889,
+        "rest_auc": 0.7766084116773874
+      },
+      "eeg_feat": {
+        "balanced_accuracy": 0.34567223910840933,
+        "macro_f1": 0.34056730020349263,
+        "within_movement_balanced_accuracy": 0.37469841269841275,
+        "rest_auc": 0.7751192478970806
+      },
+      "emg_cnn": {
+        "balanced_accuracy": 0.25983181357649443,
+        "macro_f1": 0.221399286198538,
+        "within_movement_balanced_accuracy": 0.35304761904761905,
+        "rest_auc": 0.5411742701632856
+      },
+      "emg_feat": {
+        "balanced_accuracy": 0.25523150962512664,
+        "macro_f1": 0.18365106528745836,
+        "within_movement_balanced_accuracy": 0.3450793650793651,
+        "rest_auc": 0.5499106382978723
+      },
+      "eog_feat": {
+        "balanced_accuracy": 0.5623606889564337,
+        "macro_f1": 0.5186748320733611,
+        "within_movement_balanced_accuracy": 0.6266349206349205,
+        "rest_auc": 0.7770335477486393
+      }
+    }
+  },
+  "multigrasp_realMove": {
+    "classes": [
+      "Cylindrical",
+      "Spherical",
+      "Lumbrical",
+      "Rest"
+    ],
+    "n_val": 3750,
+    "results": {
+      "four-branch": {
+        "balanced_accuracy": 0.8017307692307692,
+        "macro_f1": 0.8012035028904215,
+        "within_movement_balanced_accuracy": 0.8077777777777778,
+        "rest_auc": 0.976176923076923,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.1,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.6,
+            "emg_feat": 0.3
+          },
+          "movement": {
+            "eeg_cnn": 0.5,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.1,
+            "emg_feat": 0.4
+          }
+        }
+      },
+      "five-branch": {
+        "balanced_accuracy": 0.8042948717948717,
+        "macro_f1": 0.8060486607842083,
+        "within_movement_balanced_accuracy": 0.8127777777777778,
+        "rest_auc": 0.977980056980057,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.6,
+            "emg_feat": 0.3,
+            "eog_feat": 0.0
+          },
+          "movement": {
+            "eeg_cnn": 0.4,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.1,
+            "emg_feat": 0.3,
+            "eog_feat": 0.2
+          }
+        }
+      },
+      "eeg_cnn": {
+        "balanced_accuracy": 0.371474358974359,
+        "macro_f1": 0.37227347740257444,
+        "within_movement_balanced_accuracy": 0.611111111111111,
+        "rest_auc": 0.7808270655270655
+      },
+      "eeg_feat": {
+        "balanced_accuracy": 0.4190064102564103,
+        "macro_f1": 0.4157463416147206,
+        "within_movement_balanced_accuracy": 0.43999999999999995,
+        "rest_auc": 0.8669641025641025
+      },
+      "emg_cnn": {
+        "balanced_accuracy": 0.7120833333333333,
+        "macro_f1": 0.6855953320340165,
+        "within_movement_balanced_accuracy": 0.7044444444444444,
+        "rest_auc": 0.948722792022792
+      },
+      "emg_feat": {
+        "balanced_accuracy": 0.696025641025641,
+        "macro_f1": 0.7087135444252801,
+        "within_movement_balanced_accuracy": 0.7122222222222222,
+        "rest_auc": 0.9391056980056982
+      },
+      "eog_feat": {
+        "balanced_accuracy": 0.4792948717948718,
+        "macro_f1": 0.42398270686135214,
+        "within_movement_balanced_accuracy": 0.5761111111111111,
+        "rest_auc": 0.665431908831909
+      }
+    }
+  },
+  "reaching_MI": {
+    "classes": [
+      "Forward",
+      "Backward",
+      "Left",
+      "Right",
+      "Up",
+      "Down"
+    ],
+    "n_val": 2100,
+    "results": {
+      "four-branch": {
+        "balanced_accuracy": 0.2204761904761905,
+        "macro_f1": 0.2099318119298498,
+        "within_movement_balanced_accuracy": 0.2204761904761905,
+        "rest_auc": null,
+        "weights": {
+          "rest": null,
+          "movement": {
+            "eeg_cnn": 0.9,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.1,
+            "emg_feat": 0.0
+          }
+        }
+      },
+      "five-branch": {
+        "balanced_accuracy": 0.24857142857142858,
+        "macro_f1": 0.22661253171673687,
+        "within_movement_balanced_accuracy": 0.24857142857142858,
+        "rest_auc": null,
+        "weights": {
+          "rest": null,
+          "movement": {
+            "eeg_cnn": 0.4,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.3,
+            "emg_feat": 0.0,
+            "eog_feat": 0.3
+          }
+        }
+      },
+      "eeg_cnn": {
+        "balanced_accuracy": 0.2176190476190476,
+        "macro_f1": 0.2074324461386001,
+        "within_movement_balanced_accuracy": 0.2176190476190476,
+        "rest_auc": null
+      },
+      "eeg_feat": {
+        "balanced_accuracy": 0.18476190476190477,
+        "macro_f1": 0.18422359295897772,
+        "within_movement_balanced_accuracy": 0.18476190476190477,
+        "rest_auc": null
+      },
+      "emg_cnn": {
+        "balanced_accuracy": 0.1823809523809524,
+        "macro_f1": 0.08865549969929043,
+        "within_movement_balanced_accuracy": 0.1823809523809524,
+        "rest_auc": null
+      },
+      "emg_feat": {
+        "balanced_accuracy": 0.17761904761904765,
+        "macro_f1": 0.17196682834903787,
+        "within_movement_balanced_accuracy": 0.17761904761904765,
+        "rest_auc": null
+      },
+      "eog_feat": {
+        "balanced_accuracy": 0.23714285714285713,
+        "macro_f1": 0.2214104211637428,
+        "within_movement_balanced_accuracy": 0.23714285714285713,
+        "rest_auc": null
+      }
+    }
+  },
+  "reaching_realMove": {
+    "classes": [
+      "Forward",
+      "Backward",
+      "Left",
+      "Right",
+      "Up",
+      "Down",
+      "Rest"
+    ],
+    "n_val": 6600,
+    "results": {
+      "four-branch": {
+        "balanced_accuracy": 0.5329870129870129,
+        "macro_f1": 0.5217552461734101,
+        "within_movement_balanced_accuracy": 0.5109090909090909,
+        "rest_auc": 0.9650539026629936,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.9,
+            "emg_feat": 0.1
+          },
+          "movement": {
+            "eeg_cnn": 0.4,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.2,
+            "emg_feat": 0.3
+          }
+        }
+      },
+      "five-branch": {
+        "balanced_accuracy": 0.5432900432900433,
+        "macro_f1": 0.5268399965963348,
+        "within_movement_balanced_accuracy": 0.5196969696969697,
+        "rest_auc": 0.9671199265381084,
+        "weights": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.5,
+            "emg_feat": 0.1,
+            "eog_feat": 0.4
+          },
+          "movement": {
+            "eeg_cnn": 0.1,
+            "eeg_feat": 0.2,
+            "emg_cnn": 0.3,
+            "emg_feat": 0.3,
+            "eog_feat": 0.1
+          }
+        }
+      },
+      "eeg_cnn": {
+        "balanced_accuracy": 0.14285714285714285,
+        "macro_f1": 0.09523809523809523,
+        "within_movement_balanced_accuracy": 0.1775757575757576,
+        "rest_auc": 0.7225801193755739
+      },
+      "eeg_feat": {
+        "balanced_accuracy": 0.20363636363636364,
+        "macro_f1": 0.20061460740456166,
+        "within_movement_balanced_accuracy": 0.20575757575757578,
+        "rest_auc": 0.8330353535353536
+      },
+      "emg_cnn": {
+        "balanced_accuracy": 0.4987878787878789,
+        "macro_f1": 0.46443963052101456,
+        "within_movement_balanced_accuracy": 0.46848484848484856,
+        "rest_auc": 0.9568500459136823
+      },
+      "emg_feat": {
+        "balanced_accuracy": 0.4163203463203463,
+        "macro_f1": 0.4183948650187618,
+        "within_movement_balanced_accuracy": 0.43757575757575756,
+        "rest_auc": 0.9263974288337926
+      },
+      "eog_feat": {
+        "balanced_accuracy": 0.23238095238095235,
+        "macro_f1": 0.20597326458873635,
+        "within_movement_balanced_accuracy": 0.23636363636363641,
+        "rest_auc": 0.6886231404958678
+      }
+    }
+  }
+}

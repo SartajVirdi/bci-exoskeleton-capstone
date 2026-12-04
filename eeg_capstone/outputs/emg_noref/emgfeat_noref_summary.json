@@ -1,0 +1,62 @@
+{
+  "twist_MI": {
+    "repro_7ch_max_abs_diff": {
+      "val": 0.0,
+      "test": 0.0
+    },
+    "val_balacc_noref": 0.33666666666666667,
+    "val_balacc_7ch": 0.3361607142857143,
+    "test_balacc_noref": 0.3335897435897435,
+    "test_balacc_7ch": 0.3341025641025641
+  },
+  "twist_realMove": {
+    "repro_7ch_max_abs_diff": {
+      "val": 0.0,
+      "test": 0.0
+    },
+    "val_balacc_noref": 0.5072802449625943,
+    "val_balacc_7ch": 0.5402442021057792,
+    "test_balacc_noref": 0.5124351297405191,
+    "test_balacc_7ch": 0.5477751164337991
+  },
+  "multigrasp_MI": {
+    "repro_7ch_max_abs_diff": {
+      "val": 0.0,
+      "test": 0.0
+    },
+    "val_balacc_noref": 0.25523150962512664,
+    "val_balacc_7ch": 0.25471377912867277,
+    "test_balacc_noref": 0.2514706497662556,
+    "test_balacc_7ch": 0.25067666732447025
+  },
+  "multigrasp_realMove": {
+    "repro_7ch_max_abs_diff": {
+      "val": 0.0,
+      "test": 0.0
+    },
+    "val_balacc_noref": 0.696025641025641,
+    "val_balacc_7ch": 0.694198717948718,
+    "test_balacc_noref": 0.6723611111111111,
+    "test_balacc_7ch": 0.68625
+  },
+  "reaching_MI": {
+    "repro_7ch_max_abs_diff": {
+      "val": 0.0,
+      "test": 0.0
+    },
+    "val_balacc_noref": 0.17761904761904765,
+    "val_balacc_7ch": 0.17047619047619048,
+    "test_balacc_noref": 0.1877777777777778,
+    "test_balacc_7ch": 0.17388888888888887
+  },
+  "reaching_realMove": {
+    "repro_7ch_max_abs_diff": {
+      "val": 0.0,
+      "test": 0.0
+    },
+    "val_balacc_noref": 0.4163203463203463,
+    "val_balacc_7ch": 0.4204329004329005,
+    "test_balacc_noref": 0.41549783549783553,
+    "test_balacc_7ch": 0.4151515151515151
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "task": "multigrasp_realMove",
+  "split": "val",
+  "n_val_trials": 3750,
+  "val_recordings": [
+    "session1_sub10_multigrasp_realMove",
+    "session1_sub14_multigrasp_realMove",
+    "session1_sub18_multigrasp_realMove",
+    "session1_sub19_multigrasp_realMove",
+    "session1_sub20_multigrasp_realMove",
+    "session1_sub21_multigrasp_realMove",
+    "session2_sub12_multigrasp_realMove",
+    "session2_sub16_multigrasp_realMove",
+    "session2_sub24_multigrasp_realMove",
+    "session2_sub3_multigrasp_realMove",
+    "session3_sub22_multigrasp_realMove",
+    "session3_sub9_multigrasp_realMove"
+  ],
+  "checkpoint": "models/emg_multigrasp_realMove_final_best.weights.h5",
+  "checkpoint_md5": "bbad89548c554e55df70ddea169a253c",
+  "framework": "tensorflow 2.18.0",
+  "preprocessing": "norm=recording, bp_high=450, block-average /8 (run_final.sh)",
+  "val_probs_max_abs_diff_vs_saved": 0.0,
+  "channel_attention_recompute_max_abs_diff": 1.1920928955078125e-07,
+  "val_accuracy": 0.7146666666666667,
+  "n_trials_per_class": {
+    "Cylindrical": 600,
+    "Spherical": 600,
+    "Lumbrical": 600,
+    "Rest": 1950
+  },
+  "n_correct_per_class": {
+    "Cylindrical": 239,
+    "Spherical": 323,
+    "Lumbrical": 464,
+    "Rest": 1654
+  },
+  "channels": [
+    "EMG_1",
+    "EMG_2",
+    "EMG_3",
+    "EMG_4",
+    "EMG_5",
+    "EMG_6",
+    "EMG_ref"
+  ],
+  "gradcam_layer": "gelu_3 (B,1,7,234,8)",
+  "gradcam_time_axis": "index j -> downsampled samples 4j..4j+3; plotted at (4j+1.5)/312.5 s"
+}

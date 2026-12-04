@@ -1,0 +1,68 @@
+[
+  {
+    "tp": "twist_MI",
+    "n_val": 3000,
+    "existing_7ch_val_balacc": 0.3361607142857143,
+    "control_7ch_val_balacc": 0.3361607142857143,
+    "control_max_abs_prob_diff": 2.9791451749971998e-08,
+    "noref_6ch_val_balacc": 0.33666666666666667,
+    "delta_6ch": 0.000505952380952357,
+    "noref_6ch_n60_val_balacc": 0.336875,
+    "delta_6ch_n60": 0.0007142857142856673
+  },
+  {
+    "tp": "twist_realMove",
+    "n_val": 2308,
+    "existing_7ch_val_balacc": 0.5402442021057792,
+    "control_7ch_val_balacc": 0.5402442021057792,
+    "control_max_abs_prob_diff": 2.976054302994413e-08,
+    "noref_6ch_val_balacc": 0.5072802449625943,
+    "delta_6ch": -0.0329639571431849,
+    "noref_6ch_n60_val_balacc": 0.5070248171209596,
+    "delta_6ch_n60": -0.03321938498481958
+  },
+  {
+    "tp": "multigrasp_MI",
+    "n_val": 4500,
+    "existing_7ch_val_balacc": 0.25471377912867277,
+    "control_7ch_val_balacc": 0.25471377912867277,
+    "control_max_abs_prob_diff": 2.979957025583957e-08,
+    "noref_6ch_val_balacc": 0.25523150962512664,
+    "delta_6ch": 0.000517730496453872,
+    "noref_6ch_n60_val_balacc": 0.2561965552178318,
+    "delta_6ch_n60": 0.0014827760891590325
+  },
+  {
+    "tp": "multigrasp_realMove",
+    "n_val": 3750,
+    "existing_7ch_val_balacc": 0.694198717948718,
+    "control_7ch_val_balacc": 0.694198717948718,
+    "control_max_abs_prob_diff": 2.9798796430391405e-08,
+    "noref_6ch_val_balacc": 0.696025641025641,
+    "delta_6ch": 0.0018269230769230038,
+    "noref_6ch_n60_val_balacc": 0.6936217948717949,
+    "delta_6ch_n60": -0.0005769230769231415
+  },
+  {
+    "tp": "reaching_MI",
+    "n_val": 2100,
+    "existing_7ch_val_balacc": 0.17047619047619048,
+    "control_7ch_val_balacc": 0.17047619047619048,
+    "control_max_abs_prob_diff": 1.5558965449358197e-08,
+    "noref_6ch_val_balacc": 0.17761904761904765,
+    "delta_6ch": 0.007142857142857173,
+    "noref_6ch_n60_val_balacc": 0.1823809523809524,
+    "delta_6ch_n60": 0.011904761904761918
+  },
+  {
+    "tp": "reaching_realMove",
+    "n_val": 6600,
+    "existing_7ch_val_balacc": 0.4204329004329005,
+    "control_7ch_val_balacc": 0.4204329004329005,
+    "control_max_abs_prob_diff": 2.979204194453189e-08,
+    "noref_6ch_val_balacc": 0.4163203463203463,
+    "delta_6ch": -0.004112554112554179,
+    "noref_6ch_n60_val_balacc": 0.4149350649350649,
+    "delta_6ch_n60": -0.0054978354978356125
+  }
+]

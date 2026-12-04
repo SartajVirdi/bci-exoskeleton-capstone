@@ -1,0 +1,1325 @@
+{
+  "split": "test",
+  "results": {
+    "twist_MI": {
+      "classes": [
+        "Left",
+        "Right",
+        "Rest"
+      ],
+      "n_trials": 2600,
+      "n_recordings": 13,
+      "n_subjects": 13,
+      "excluded_recordings": [],
+      "four_branch_full_set_balanced_accuracy": 0.4841025641025641,
+      "weights": {
+        "four-branch": {
+          "rest": {
+            "eeg_cnn": 0.3,
+            "eeg_feat": 0.2,
+            "emg_cnn": 0.5,
+            "emg_feat": 0.0
+          },
+          "movement": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.4,
+            "emg_feat": 0.6
+          }
+        },
+        "five-branch": {
+          "rest": {
+            "eeg_cnn": 0.2,
+            "eeg_feat": 0.2,
+            "emg_cnn": 0.3,
+            "emg_feat": 0.0,
+            "eog_feat": 0.3
+          },
+          "movement": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.4,
+            "emg_feat": 0.6,
+            "eog_feat": 0.0
+          }
+        }
+      },
+      "results": {
+        "eog_feat": {
+          "balanced_accuracy": 0.48615384615384616,
+          "macro_f1": 0.4798108378175116,
+          "within_movement_balanced_accuracy": 0.5276923076923077,
+          "rest_auc": 0.7737781065088757,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.438198717948718,
+                0.5348782051282052
+              ],
+              "macro_f1": [
+                0.42823051140440205,
+                0.5309565662466816
+              ],
+              "within_movement_balanced_accuracy": [
+                0.4984615384615385,
+                0.5546153846153846
+              ],
+              "rest_auc": [
+                0.671379600591716,
+                0.8675537278106509
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.4374358974358974,
+                0.5348717948717948
+              ],
+              "macro_f1": [
+                0.42865480277738827,
+                0.5298679120521601
+              ],
+              "within_movement_balanced_accuracy": [
+                0.49921153846153843,
+                0.5553846153846154
+              ],
+              "rest_auc": [
+                0.6736323816568047,
+                0.868937026627219
+              ]
+            }
+          }
+        },
+        "four-branch": {
+          "balanced_accuracy": 0.4841025641025641,
+          "macro_f1": 0.48360689914099236,
+          "within_movement_balanced_accuracy": 0.5107692307692308,
+          "rest_auc": 0.7817260355029586,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.42769230769230776,
+                0.5405192307692307
+              ],
+              "macro_f1": [
+                0.4259163270743996,
+                0.5404224073431988
+              ],
+              "within_movement_balanced_accuracy": [
+                0.4807692307692308,
+                0.54
+              ],
+              "rest_auc": [
+                0.68573300295858,
+                0.8687565976331362
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.4287115384615385,
+                0.545397435897436
+              ],
+              "macro_f1": [
+                0.4268988571471073,
+                0.5451301620033675
+              ],
+              "within_movement_balanced_accuracy": [
+                0.4807692307692308,
+                0.54
+              ],
+              "rest_auc": [
+                0.6913116420118344,
+                0.8742411834319526
+              ]
+            }
+          }
+        },
+        "five-branch": {
+          "balanced_accuracy": 0.4964102564102564,
+          "macro_f1": 0.49605692030190623,
+          "within_movement_balanced_accuracy": 0.5107692307692308,
+          "rest_auc": 0.8116337278106509,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.4394807692307693,
+                0.5505192307692308
+              ],
+              "macro_f1": [
+                0.4391112488204244,
+                0.5500960977546617
+              ],
+              "within_movement_balanced_accuracy": [
+                0.4807692307692308,
+                0.54
+              ],
+              "rest_auc": [
+                0.7152818047337278,
+                0.8949146301775147
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.44230128205128205,
+                0.5569294871794872
+              ],
+              "macro_f1": [
+                0.44116553018171956,
+                0.5557383440789667
+              ],
+              "within_movement_balanced_accuracy": [
+                0.4807692307692308,
+                0.54
+              ],
+              "rest_auc": [
+                0.7206325295857988,
+                0.8976488165680473
+              ]
+            }
+          }
+        }
+      },
+      "five_minus_four": {
+        "point": {
+          "balanced_accuracy": 0.012307692307692297,
+          "macro_f1": 0.012450021160913871,
+          "within_movement_balanced_accuracy": 0.0,
+          "rest_auc": 0.029907692307692302
+        },
+        "ci95": {
+          "recording": {
+            "balanced_accuracy": [
+              -0.0023076923076922355,
+              0.02897435897435896
+            ],
+            "macro_f1": [
+              -0.0024018531023933046,
+              0.02950832476499909
+            ],
+            "within_movement_balanced_accuracy": [
+              0.0,
+              0.0
+            ],
+            "rest_auc": [
+              0.011155784023668649,
+              0.04838489644970412
+            ]
+          },
+          "subject": {
+            "balanced_accuracy": [
+              -0.0017948717948718107,
+              0.0292371794871795
+            ],
+            "macro_f1": [
+              -0.0020327633324020516,
+              0.030408919411122153
+            ],
+            "within_movement_balanced_accuracy": [
+              0.0,
+              0.0
+            ],
+            "rest_auc": [
+              0.010801479289940824,
+              0.04868963017751482
+            ]
+          }
+        }
+      }
+    },
+    "twist_realMove": {
+      "classes": [
+        "Left",
+        "Right",
+        "Rest"
+      ],
+      "n_trials": 2001,
+      "n_recordings": 10,
+      "n_subjects": 10,
+      "excluded_recordings": [],
+      "four_branch_full_set_balanced_accuracy": 0.5820592149035263,
+      "weights": {
+        "four-branch": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.3,
+            "emg_cnn": 0.7,
+            "emg_feat": 0.0
+          },
+          "movement": {
+            "eeg_cnn": 0.4,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.2,
+            "emg_feat": 0.3
+          }
+        },
+        "five-branch": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.2,
+            "emg_feat": 0.1,
+            "eog_feat": 0.6
+          },
+          "movement": {
+            "eeg_cnn": 0.2,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.2,
+            "emg_feat": 0.3,
+            "eog_feat": 0.2
+          }
+        }
+      },
+      "results": {
+        "eog_feat": {
+          "balanced_accuracy": 0.4427644710578842,
+          "macro_f1": 0.44057839747494915,
+          "within_movement_balanced_accuracy": 0.5054970059880239,
+          "rest_auc": 0.7204335664335665,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.3767975715236194,
+                0.5130775449101795
+              ],
+              "macro_f1": [
+                0.3742021343367113,
+                0.5098036269049537
+              ],
+              "within_movement_balanced_accuracy": [
+                0.47240284431137725,
+                0.5418554780876494
+              ],
+              "rest_auc": [
+                0.5980726000000001,
+                0.8380238
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.3764090969455511,
+                0.5103333333333334
+              ],
+              "macro_f1": [
+                0.37320509748845343,
+                0.5061833096087884
+              ],
+              "within_movement_balanced_accuracy": [
+                0.47248018962075844,
+                0.5409999999999999
+              ],
+              "rest_auc": [
+                0.6008883982035929,
+                0.8333916499999999
+              ]
+            }
+          }
+        },
+        "four-branch": {
+          "balanced_accuracy": 0.5820592149035263,
+          "macro_f1": 0.5942858741238127,
+          "within_movement_balanced_accuracy": 0.7333592814371257,
+          "rest_auc": 0.8057922077922078,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.4781958083832335,
+                0.6830083333333332
+              ],
+              "macro_f1": [
+                0.47703884597596596,
+                0.6924421148623444
+              ],
+              "within_movement_balanced_accuracy": [
+                0.673967828685259,
+                0.794
+              ],
+              "rest_auc": [
+                0.7713974425574426,
+                0.8683652782467532
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.4853166666666667,
+                0.6820083333333333
+              ],
+              "macro_f1": [
+                0.4846770458163403,
+                0.6888820715018666
+              ],
+              "within_movement_balanced_accuracy": [
+                0.6779999999999999,
+                0.7900051896207585
+              ],
+              "rest_auc": [
+                0.7716315803458019,
+                0.8689059440559439
+              ]
+            }
+          }
+        },
+        "five-branch": {
+          "balanced_accuracy": 0.6190432468396541,
+          "macro_f1": 0.6263319351729947,
+          "within_movement_balanced_accuracy": 0.7263832335329341,
+          "rest_auc": 0.8331428571428572,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.5397443800675363,
+                0.7066666666666666
+              ],
+              "macro_f1": [
+                0.5414544736290434,
+                0.7104679375963827
+              ],
+              "within_movement_balanced_accuracy": [
+                0.6715499001996008,
+                0.7825649402390437
+              ],
+              "rest_auc": [
+                0.7555718423542526,
+                0.9105041399350648
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.5442810636182902,
+                0.6993416666666665
+              ],
+              "macro_f1": [
+                0.5472916473367478,
+                0.7064490619444884
+              ],
+              "within_movement_balanced_accuracy": [
+                0.6734989520958083,
+                0.7803156446071999
+              ],
+              "rest_auc": [
+                0.7569720056639967,
+                0.908290034965035
+              ]
+            }
+          }
+        }
+      },
+      "five_minus_four": {
+        "point": {
+          "balanced_accuracy": 0.03698403193612776,
+          "macro_f1": 0.03204606104918195,
+          "within_movement_balanced_accuracy": -0.006976047904191596,
+          "rest_auc": 0.027350649350649348
+        },
+        "ci95": {
+          "recording": {
+            "balanced_accuracy": [
+              -0.03126719787516604,
+              0.1056238522954092
+            ],
+            "macro_f1": [
+              -0.03177988840801671,
+              0.10904164794960597
+            ],
+            "within_movement_balanced_accuracy": [
+              -0.02295214570858291,
+              0.008005964214711673
+            ],
+            "rest_auc": [
+              -0.04036526946107788,
+              0.084530125
+            ]
+          },
+          "subject": {
+            "balanced_accuracy": [
+              -0.033652515089343304,
+              0.10534043579507642
+            ],
+            "macro_f1": [
+              -0.03387404868684137,
+              0.10882363962007875
+            ],
+            "within_movement_balanced_accuracy": [
+              -0.021999999999999912,
+              0.007020018732228159
+            ],
+            "rest_auc": [
+              -0.04169169070289138,
+              0.08309480000000005
+            ]
+          }
+        }
+      }
+    },
+    "multigrasp_MI": {
+      "classes": [
+        "Cylindrical",
+        "Spherical",
+        "Lumbrical",
+        "Rest"
+      ],
+      "n_trials": 4556,
+      "n_recordings": 14,
+      "n_subjects": 14,
+      "excluded_recordings": [],
+      "four_branch_full_set_balanced_accuracy": 0.35999676404137126,
+      "weights": {
+        "four-branch": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 1.0,
+            "emg_cnn": 0.0,
+            "emg_feat": 0.0
+          },
+          "movement": {
+            "eeg_cnn": 0.2,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.7,
+            "emg_feat": 0.1
+          }
+        },
+        "five-branch": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.0,
+            "emg_feat": 0.0,
+            "eog_feat": 0.9
+          },
+          "movement": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.6,
+            "emg_feat": 0.1,
+            "eog_feat": 0.3
+          }
+        }
+      },
+      "results": {
+        "eog_feat": {
+          "balanced_accuracy": 0.5186487534490197,
+          "macro_f1": 0.47727101544293504,
+          "within_movement_balanced_accuracy": 0.6101306194914717,
+          "rest_auc": 0.7481642247332624,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.41290490187944423,
+                0.6284791666666665
+              ],
+              "macro_f1": [
+                0.37050191953437067,
+                0.5906630329776548
+              ],
+              "within_movement_balanced_accuracy": [
+                0.5072919789375531,
+                0.7186096633060678
+              ],
+              "rest_auc": [
+                0.6347919107452487,
+                0.8517488981173864
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.41865123946150207,
+                0.6346428571428571
+              ],
+              "macro_f1": [
+                0.3761310101308267,
+                0.595977514554633
+              ],
+              "within_movement_balanced_accuracy": [
+                0.5125732485841864,
+                0.7238095238095239
+              ],
+              "rest_auc": [
+                0.6418495639192321,
+                0.8568612131519274
+              ]
+            }
+          }
+        },
+        "four-branch": {
+          "balanced_accuracy": 0.35999676404137126,
+          "macro_f1": 0.36627549875032384,
+          "within_movement_balanced_accuracy": 0.529137023651005,
+          "rest_auc": 0.7880950793084684,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.32441153554710866,
+                0.40554665633709447
+              ],
+              "macro_f1": [
+                0.3188202525960109,
+                0.42368776043125317
+              ],
+              "within_movement_balanced_accuracy": [
+                0.44395991361146225,
+                0.6214383678904317
+              ],
+              "rest_auc": [
+                0.7268840278779902,
+                0.8454077813963863
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.3228388592615852,
+                0.40750975913621257
+              ],
+              "macro_f1": [
+                0.3164825298704415,
+                0.42543731240403165
+              ],
+              "within_movement_balanced_accuracy": [
+                0.445433944464816,
+                0.6228647359076787
+              ],
+              "rest_auc": [
+                0.7259128957371929,
+                0.8456455642902133
+              ]
+            }
+          }
+        },
+        "five-branch": {
+          "balanced_accuracy": 0.5163704428151832,
+          "macro_f1": 0.5054042750976497,
+          "within_movement_balanced_accuracy": 0.6077496671105194,
+          "rest_auc": 0.7756568283764936,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.4117223700649063,
+                0.6267010870663364
+              ],
+              "macro_f1": [
+                0.3959316940336066,
+                0.6219177554740423
+              ],
+              "within_movement_balanced_accuracy": [
+                0.5046411188369153,
+                0.716453627835174
+              ],
+              "rest_auc": [
+                0.6700118906023542,
+                0.8710129304434953
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.41637547868826924,
+                0.6338649609102203
+              ],
+              "macro_f1": [
+                0.40184845119054075,
+                0.6281303898729066
+              ],
+              "within_movement_balanced_accuracy": [
+                0.5098879534961974,
+                0.7213154018526696
+              ],
+              "rest_auc": [
+                0.6775815983352315,
+                0.8757569217687075
+              ]
+            }
+          }
+        }
+      },
+      "five_minus_four": {
+        "point": {
+          "balanced_accuracy": 0.15637367877381192,
+          "macro_f1": 0.1391287763473259,
+          "within_movement_balanced_accuracy": 0.07861264345951435,
+          "rest_auc": -0.012438250931974815
+        },
+        "ci95": {
+          "recording": {
+            "balanced_accuracy": [
+              0.07809681141001086,
+              0.23358333333333334
+            ],
+            "macro_f1": [
+              0.05699125117112171,
+              0.21914532817567237
+            ],
+            "within_movement_balanced_accuracy": [
+              0.05286403821453395,
+              0.10666666666666669
+            ],
+            "rest_auc": [
+              -0.08857057097728616,
+              0.05725004535147393
+            ]
+          },
+          "subject": {
+            "balanced_accuracy": [
+              0.07993631127360643,
+              0.23633201827242517
+            ],
+            "macro_f1": [
+              0.06075058069347192,
+              0.22219969122144542
+            ],
+            "within_movement_balanced_accuracy": [
+              0.05264248333892302,
+              0.1071428571428572
+            ],
+            "rest_auc": [
+              -0.08704021832621275,
+              0.056276060090702976
+            ]
+          }
+        }
+      }
+    },
+    "multigrasp_realMove": {
+      "classes": [
+        "Cylindrical",
+        "Spherical",
+        "Lumbrical",
+        "Rest"
+      ],
+      "n_trials": 3600,
+      "n_recordings": 12,
+      "n_subjects": 12,
+      "excluded_recordings": [],
+      "four_branch_full_set_balanced_accuracy": 0.7844444444444445,
+      "weights": {
+        "four-branch": {
+          "rest": {
+            "eeg_cnn": 0.1,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.6,
+            "emg_feat": 0.3
+          },
+          "movement": {
+            "eeg_cnn": 0.5,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.1,
+            "emg_feat": 0.4
+          }
+        },
+        "five-branch": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.6,
+            "emg_feat": 0.3,
+            "eog_feat": 0.0
+          },
+          "movement": {
+            "eeg_cnn": 0.4,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.1,
+            "emg_feat": 0.3,
+            "eog_feat": 0.2
+          }
+        }
+      },
+      "results": {
+        "eog_feat": {
+          "balanced_accuracy": 0.5876388888888888,
+          "macro_f1": 0.5197708249576415,
+          "within_movement_balanced_accuracy": 0.7072222222222222,
+          "rest_auc": 0.7813932098765433,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.49748263888888894,
+                0.6834826388888887
+              ],
+              "macro_f1": [
+                0.4438428838520383,
+                0.5998254060874892
+              ],
+              "within_movement_balanced_accuracy": [
+                0.602763888888889,
+                0.8133333333333334
+              ],
+              "rest_auc": [
+                0.6830468364197531,
+                0.8643335108024691
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.5009687500000001,
+                0.6791805555555555
+              ],
+              "macro_f1": [
+                0.4420765364476184,
+                0.6008264086064492
+              ],
+              "within_movement_balanced_accuracy": [
+                0.6088472222222222,
+                0.8128055555555554
+              ],
+              "rest_auc": [
+                0.6787155401234568,
+                0.8628769907407408
+              ]
+            }
+          }
+        },
+        "four-branch": {
+          "balanced_accuracy": 0.7844444444444445,
+          "macro_f1": 0.7874683905378508,
+          "within_movement_balanced_accuracy": 0.7772222222222224,
+          "rest_auc": 0.980816975308642,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.7106875,
+                0.8436145833333333
+              ],
+              "macro_f1": [
+                0.7137770476109695,
+                0.8444627589617094
+              ],
+              "within_movement_balanced_accuracy": [
+                0.6833333333333332,
+                0.8483333333333333
+              ],
+              "rest_auc": [
+                0.9728655709876544,
+                0.9880722299382716
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.7177743055555557,
+                0.8409722222222222
+              ],
+              "macro_f1": [
+                0.7218831905679363,
+                0.843153818277166
+              ],
+              "within_movement_balanced_accuracy": [
+                0.6933194444444445,
+                0.8455833333333331
+              ],
+              "rest_auc": [
+                0.9733270061728395,
+                0.9882084490740741
+              ]
+            }
+          }
+        },
+        "five-branch": {
+          "balanced_accuracy": 0.805,
+          "macro_f1": 0.8088599989567977,
+          "within_movement_balanced_accuracy": 0.8055555555555555,
+          "rest_auc": 0.9823845679012345,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.7259618055555556,
+                0.87125
+              ],
+              "macro_f1": [
+                0.7301349703848307,
+                0.8737268626092585
+              ],
+              "within_movement_balanced_accuracy": [
+                0.7066666666666667,
+                0.8872222222222222
+              ],
+              "rest_auc": [
+                0.9753634722222223,
+                0.9890686342592593
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.7323541666666666,
+                0.86778125
+              ],
+              "macro_f1": [
+                0.7366710628275245,
+                0.8712597799729055
+              ],
+              "within_movement_balanced_accuracy": [
+                0.7144444444444445,
+                0.8844444444444445
+              ],
+              "rest_auc": [
+                0.9757044830246914,
+                0.989536574074074
+              ]
+            }
+          }
+        }
+      },
+      "five_minus_four": {
+        "point": {
+          "balanced_accuracy": 0.02055555555555555,
+          "macro_f1": 0.02139160841894694,
+          "within_movement_balanced_accuracy": 0.0283333333333331,
+          "rest_auc": 0.0015675925925925371
+        },
+        "ci95": {
+          "recording": {
+            "balanced_accuracy": [
+              0.008611111111111125,
+              0.03222569444444446
+            ],
+            "macro_f1": [
+              0.009411169539303094,
+              0.033094235724786064
+            ],
+            "within_movement_balanced_accuracy": [
+              0.01444444444444426,
+              0.04222222222222238
+            ],
+            "rest_auc": [
+              0.0004202623456789928,
+              0.003000185185185185
+            ]
+          },
+          "subject": {
+            "balanced_accuracy": [
+              0.008472222222222214,
+              0.03166666666666673
+            ],
+            "macro_f1": [
+              0.009023293385929044,
+              0.03264271156528974
+            ],
+            "within_movement_balanced_accuracy": [
+              0.01388888888888895,
+              0.04223611111111119
+            ],
+            "rest_auc": [
+              0.0004542283950617093,
+              0.0028950771604939122
+            ]
+          }
+        }
+      }
+    },
+    "reaching_MI": {
+      "classes": [
+        "Forward",
+        "Backward",
+        "Left",
+        "Right",
+        "Up",
+        "Down"
+      ],
+      "n_trials": 1500,
+      "n_recordings": 5,
+      "n_subjects": 5,
+      "excluded_recordings": [
+        "session1_sub3_reaching_MI"
+      ],
+      "four_branch_full_set_balanced_accuracy": 0.19999999999999998,
+      "weights": {
+        "four-branch": {
+          "rest": null,
+          "movement": {
+            "eeg_cnn": 0.9,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.1,
+            "emg_feat": 0.0
+          }
+        },
+        "five-branch": {
+          "rest": null,
+          "movement": {
+            "eeg_cnn": 0.4,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.3,
+            "emg_feat": 0.0,
+            "eog_feat": 0.3
+          }
+        }
+      },
+      "results": {
+        "eog_feat": {
+          "balanced_accuracy": 0.206,
+          "macro_f1": 0.1973042112839657,
+          "within_movement_balanced_accuracy": 0.206,
+          "rest_auc": null,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.17600000000000002,
+                0.236
+              ],
+              "macro_f1": [
+                0.1705223243099112,
+                0.2134265653461724
+              ],
+              "within_movement_balanced_accuracy": [
+                0.17600000000000002,
+                0.236
+              ],
+              "rest_auc": null
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.17600000000000002,
+                0.236
+              ],
+              "macro_f1": [
+                0.1705223243099112,
+                0.2134265653461724
+              ],
+              "within_movement_balanced_accuracy": [
+                0.17600000000000002,
+                0.236
+              ],
+              "rest_auc": null
+            }
+          }
+        },
+        "four-branch": {
+          "balanced_accuracy": 0.2046666666666667,
+          "macro_f1": 0.18286059640615063,
+          "within_movement_balanced_accuracy": 0.2046666666666667,
+          "rest_auc": null,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.17800000000000002,
+                0.2373333333333333
+              ],
+              "macro_f1": [
+                0.13026313211566143,
+                0.21648117926682672
+              ],
+              "within_movement_balanced_accuracy": [
+                0.17800000000000002,
+                0.2373333333333333
+              ],
+              "rest_auc": null
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.17800000000000002,
+                0.23399999999999999
+              ],
+              "macro_f1": [
+                0.12841731462851522,
+                0.21646025558369264
+              ],
+              "within_movement_balanced_accuracy": [
+                0.17800000000000002,
+                0.23399999999999999
+              ],
+              "rest_auc": null
+            }
+          }
+        },
+        "five-branch": {
+          "balanced_accuracy": 0.21266666666666667,
+          "macro_f1": 0.20055564649361937,
+          "within_movement_balanced_accuracy": 0.21266666666666667,
+          "rest_auc": null,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.17133333333333334,
+                0.254
+              ],
+              "macro_f1": [
+                0.15710822655808135,
+                0.232565945426309
+              ],
+              "within_movement_balanced_accuracy": [
+                0.17133333333333334,
+                0.254
+              ],
+              "rest_auc": null
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.16666666666666666,
+                0.254
+              ],
+              "macro_f1": [
+                0.15350168580308157,
+                0.232565945426309
+              ],
+              "within_movement_balanced_accuracy": [
+                0.16666666666666666,
+                0.254
+              ],
+              "rest_auc": null
+            }
+          }
+        }
+      },
+      "five_minus_four": {
+        "point": {
+          "balanced_accuracy": 0.00799999999999998,
+          "macro_f1": 0.017695050087468744,
+          "within_movement_balanced_accuracy": 0.00799999999999998,
+          "rest_auc": null
+        },
+        "ci95": {
+          "recording": {
+            "balanced_accuracy": [
+              -0.02266666666666667,
+              0.03866666666666671
+            ],
+            "macro_f1": [
+              -0.0034107635852020516,
+              0.04458315730789511
+            ],
+            "within_movement_balanced_accuracy": [
+              -0.02266666666666667,
+              0.03866666666666671
+            ],
+            "rest_auc": null
+          },
+          "subject": {
+            "balanced_accuracy": [
+              -0.02266666666666667,
+              0.03799999999999998
+            ],
+            "macro_f1": [
+              -0.0032034886367902165,
+              0.04506617783164302
+            ],
+            "within_movement_balanced_accuracy": [
+              -0.02266666666666667,
+              0.03799999999999998
+            ],
+            "rest_auc": null
+          }
+        }
+      }
+    },
+    "reaching_realMove": {
+      "classes": [
+        "Forward",
+        "Backward",
+        "Left",
+        "Right",
+        "Up",
+        "Down",
+        "Rest"
+      ],
+      "n_trials": 6600,
+      "n_recordings": 11,
+      "n_subjects": 11,
+      "excluded_recordings": [],
+      "four_branch_full_set_balanced_accuracy": 0.5558441558441559,
+      "weights": {
+        "four-branch": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.9,
+            "emg_feat": 0.1
+          },
+          "movement": {
+            "eeg_cnn": 0.4,
+            "eeg_feat": 0.1,
+            "emg_cnn": 0.2,
+            "emg_feat": 0.3
+          }
+        },
+        "five-branch": {
+          "rest": {
+            "eeg_cnn": 0.0,
+            "eeg_feat": 0.0,
+            "emg_cnn": 0.5,
+            "emg_feat": 0.1,
+            "eog_feat": 0.4
+          },
+          "movement": {
+            "eeg_cnn": 0.1,
+            "eeg_feat": 0.2,
+            "emg_cnn": 0.3,
+            "emg_feat": 0.3,
+            "eog_feat": 0.1
+          }
+        }
+      },
+      "results": {
+        "eog_feat": {
+          "balanced_accuracy": 0.2248917748917749,
+          "macro_f1": 0.2011191257074753,
+          "within_movement_balanced_accuracy": 0.2451515151515152,
+          "rest_auc": 0.6664719926538109,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.18891774891774893,
+                0.2627770562770562
+              ],
+              "macro_f1": [
+                0.16819191946815037,
+                0.23161236335574126
+              ],
+              "within_movement_balanced_accuracy": [
+                0.21363636363636365,
+                0.2821212121212121
+              ],
+              "rest_auc": [
+                0.5527000183654729,
+                0.7848295752984389
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.18930735930735934,
+                0.2630746753246753
+              ],
+              "macro_f1": [
+                0.1679143943008518,
+                0.2325021313903893
+              ],
+              "within_movement_balanced_accuracy": [
+                0.21181818181818182,
+                0.2833333333333333
+              ],
+              "rest_auc": [
+                0.5575392470156106,
+                0.7804918847566573
+              ]
+            }
+          }
+        },
+        "four-branch": {
+          "balanced_accuracy": 0.5558441558441559,
+          "macro_f1": 0.5341454495896921,
+          "within_movement_balanced_accuracy": 0.5245454545454545,
+          "rest_auc": 0.9711274563820018,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.49575432900432903,
+                0.6160627705627706
+              ],
+              "macro_f1": [
+                0.4746749114394936,
+                0.593607585325182
+              ],
+              "within_movement_balanced_accuracy": [
+                0.45726515151515146,
+                0.5854696969696968
+              ],
+              "rest_auc": [
+                0.9451643939393939,
+                0.9863741023875114
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.49952056277056267,
+                0.617099567099567
+              ],
+              "macro_f1": [
+                0.47791108020066203,
+                0.5959815900245912
+              ],
+              "within_movement_balanced_accuracy": [
+                0.46393939393939393,
+                0.5896969696969697
+              ],
+              "rest_auc": [
+                0.9434365243342516,
+                0.9866011730945822
+              ]
+            }
+          }
+        },
+        "five-branch": {
+          "balanced_accuracy": 0.5643290043290043,
+          "macro_f1": 0.5377165313059482,
+          "within_movement_balanced_accuracy": 0.5303030303030303,
+          "rest_auc": 0.970638751147842,
+          "ci95": {
+            "recording": {
+              "balanced_accuracy": [
+                0.5092640692640693,
+                0.6167575757575757
+              ],
+              "macro_f1": [
+                0.4830170183143419,
+                0.5894391915610836
+              ],
+              "within_movement_balanced_accuracy": [
+                0.46393181818181817,
+                0.5866742424242425
+              ],
+              "rest_auc": [
+                0.9396869100091827,
+                0.9880160376492195
+              ]
+            },
+            "subject": {
+              "balanced_accuracy": [
+                0.5132002164502165,
+                0.6180595238095238
+              ],
+              "macro_f1": [
+                0.48589918407519944,
+                0.5921907791960214
+              ],
+              "within_movement_balanced_accuracy": [
+                0.4703030303030304,
+                0.5909166666666666
+              ],
+              "rest_auc": [
+                0.9389166689623508,
+                0.9881516138659321
+              ]
+            }
+          }
+        }
+      },
+      "five_minus_four": {
+        "point": {
+          "balanced_accuracy": 0.008484848484848428,
+          "macro_f1": 0.003571081716256086,
+          "within_movement_balanced_accuracy": 0.005757575757575739,
+          "rest_auc": -0.0004887052341597808
+        },
+        "ci95": {
+          "recording": {
+            "balanced_accuracy": [
+              -0.006320346320346284,
+              0.02515151515151509
+            ],
+            "macro_f1": [
+              -0.011053272366823108,
+              0.021654273448914386
+            ],
+            "within_movement_balanced_accuracy": [
+              -0.009704545454545509,
+              0.023030303030303068
+            ],
+            "rest_auc": [
+              -0.007069065656565643,
+              0.0034541322314050613
+            ]
+          },
+          "subject": {
+            "balanced_accuracy": [
+              -0.006626623376623395,
+              0.0262391774891775
+            ],
+            "macro_f1": [
+              -0.011561801153889628,
+              0.022545235190289926
+            ],
+            "within_movement_balanced_accuracy": [
+              -0.01030303030303037,
+              0.023636363636363622
+            ],
+            "rest_auc": [
+              -0.006553624885215739,
+              0.0034283218549127797
+            ]
+          }
+        }
+      }
+    }
+  }
+}

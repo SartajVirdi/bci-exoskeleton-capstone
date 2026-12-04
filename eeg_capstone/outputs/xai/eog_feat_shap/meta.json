@@ -1,0 +1,279 @@
+{
+  "shap": "0.46.0",
+  "lime": "0.2.0.1",
+  "tasks": {
+    "twist_MI": {
+      "checkpoint": "models/eog_twist_MI.pkl",
+      "checkpoint_md5": "45de6bbd3948d150fb6ae82fbde25cf5",
+      "band": "0.5-20",
+      "C": 0.1,
+      "classes": [
+        "Left",
+        "Right",
+        "Rest"
+      ],
+      "n_train_background": 4700,
+      "n_val": 3000,
+      "val_recordings": [
+        "session1_sub16_twist_MI",
+        "session1_sub18_twist_MI",
+        "session1_sub19_twist_MI",
+        "session1_sub23_twist_MI",
+        "session2_sub12_twist_MI",
+        "session2_sub14_twist_MI",
+        "session2_sub15_twist_MI",
+        "session2_sub2_twist_MI",
+        "session2_sub4_twist_MI",
+        "session2_sub7_twist_MI",
+        "session3_sub17_twist_MI",
+        "session3_sub1_twist_MI",
+        "session3_sub25_twist_MI",
+        "session3_sub9_twist_MI"
+      ],
+      "feature_source_train": {
+        "cache": 22,
+        "mat (not cached)": 0
+      },
+      "feature_source_val": {
+        "cache": 14,
+        "mat (not cached)": 0
+      },
+      "val_probs_max_abs_diff_vs_saved": 2.9801098810899873e-08,
+      "shap_vs_closed_form_max_abs_diff": 0.0,
+      "shap_additivity_max_abs_diff": 4.135580766728708e-15,
+      "top5_features_all_classes": [
+        "hEOG_L_std",
+        "vEOG_U_neg_area",
+        "vEOG_U_pos_area",
+        "hEOG_std",
+        "vEOG_ptp"
+      ],
+      "lime_trials": [
+        {
+          "val_row": 1185,
+          "recording": "session2_sub12_twist_MI",
+          "trial_index": 185,
+          "true_class": "Rest",
+          "predicted_class": "Rest",
+          "p_predicted": 0.5997034634504443,
+          "lime_local_pred": 0.5448174274271211,
+          "lime_score_r2": 0.9090444637886655,
+          "spearman_signed": 0.5531531531531532,
+          "spearman_signed_p": 0.0004670423378202861,
+          "spearman_abs": 0.6877734877734878,
+          "top5_overlap": 4,
+          "top5_sign_agreement_on_shap_top5": 0.8,
+          "lime_top5": [
+            "hEOG_L_std",
+            "vEOG_U_neg_area",
+            "hEOG_std",
+            "vEOG_U_pos_area",
+            "vEOG_ptp"
+          ],
+          "shap_top5": [
+            "hEOG_L_std",
+            "vEOG_U_pos_area",
+            "vEOG_U_neg_area",
+            "vEOG_ptp",
+            "hEOG_L_ptp"
+          ]
+        },
+        {
+          "val_row": 2610,
+          "recording": "session3_sub25_twist_MI",
+          "trial_index": 10,
+          "true_class": "Left",
+          "predicted_class": "Left",
+          "p_predicted": 0.4446452003088025,
+          "lime_local_pred": 0.38777172681906147,
+          "lime_score_r2": 0.8781548665706616,
+          "spearman_signed": -0.3881595881595882,
+          "spearman_signed_p": 0.019318685702736284,
+          "spearman_abs": 0.5696267696267696,
+          "top5_overlap": 3,
+          "top5_sign_agreement_on_shap_top5": 0.2,
+          "lime_top5": [
+            "hEOG_std",
+            "vEOG_U_neg_area",
+            "vEOG_U_pos_area",
+            "hEOG_L_pos_area",
+            "hEOG_L_std"
+          ],
+          "shap_top5": [
+            "vEOG_U_neg_area",
+            "vEOG_U_pos_area",
+            "hEOG_std",
+            "vEOG_ptp",
+            "vEOG_U_std"
+          ]
+        },
+        {
+          "val_row": 346,
+          "recording": "session1_sub18_twist_MI",
+          "trial_index": 46,
+          "true_class": "Right",
+          "predicted_class": "Rest",
+          "p_predicted": 0.6728835691791836,
+          "lime_local_pred": 0.5937506994593804,
+          "lime_score_r2": 0.9088111142999111,
+          "spearman_signed": -0.5791505791505791,
+          "spearman_signed_p": 0.0002148738534078123,
+          "spearman_abs": 0.7045045045045046,
+          "top5_overlap": 2,
+          "top5_sign_agreement_on_shap_top5": 0.2,
+          "lime_top5": [
+            "hEOG_L_std",
+            "hEOG_std",
+            "vEOG_U_neg_area",
+            "vEOG_U_pos_area",
+            "vEOG_ptp"
+          ],
+          "shap_top5": [
+            "hEOG_L_std",
+            "hEOG_std",
+            "hEOG_L_ptp",
+            "hEOG_R_neg_area",
+            "hEOG_R_pos_area"
+          ]
+        }
+      ]
+    },
+    "multigrasp_MI": {
+      "checkpoint": "models/eog_multigrasp_MI.pkl",
+      "checkpoint_md5": "5c9effcaf61f0449f69205fd46aea4e4",
+      "band": "0.1-30",
+      "C": 0.01,
+      "classes": [
+        "Cylindrical",
+        "Spherical",
+        "Lumbrical",
+        "Rest"
+      ],
+      "n_train_background": 7600,
+      "n_val": 4500,
+      "val_recordings": [
+        "session1_sub14_multigrasp_MI",
+        "session1_sub19_multigrasp_MI",
+        "session1_sub3_multigrasp_MI",
+        "session1_sub4_multigrasp_MI",
+        "session1_sub6_multigrasp_MI",
+        "session2_sub10_multigrasp_MI",
+        "session2_sub11_multigrasp_MI",
+        "session2_sub12_multigrasp_MI",
+        "session2_sub15_multigrasp_MI",
+        "session2_sub17_multigrasp_MI",
+        "session2_sub24_multigrasp_MI",
+        "session2_sub7_multigrasp_MI",
+        "session3_sub1_multigrasp_MI",
+        "session3_sub25_multigrasp_MI"
+      ],
+      "feature_source_train": {
+        "cache": 25,
+        "mat (not cached)": 0
+      },
+      "feature_source_val": {
+        "cache": 14,
+        "mat (not cached)": 0
+      },
+      "val_probs_max_abs_diff_vs_saved": 2.9783844834874174e-08,
+      "shap_vs_closed_form_max_abs_diff": 0.0,
+      "shap_additivity_max_abs_diff": 3.552713678800501e-15,
+      "top5_features_all_classes": [
+        "hEOG_std",
+        "hEOG_L_pos_area",
+        "hEOG_L_std",
+        "hEOG_L_neg_area",
+        "hEOG_ptp"
+      ],
+      "lime_trials": [
+        {
+          "val_row": 3835,
+          "recording": "session2_sub7_multigrasp_MI",
+          "trial_index": 235,
+          "true_class": "Rest",
+          "predicted_class": "Rest",
+          "p_predicted": 0.6649223820850079,
+          "lime_local_pred": 0.6032302114754546,
+          "lime_score_r2": 0.8794818055300514,
+          "spearman_signed": 0.19536679536679535,
+          "spearman_signed_p": 0.2535051266973359,
+          "spearman_abs": 0.7719433719433719,
+          "top5_overlap": 3,
+          "top5_sign_agreement_on_shap_top5": 0.8,
+          "lime_top5": [
+            "vEOG_U_std",
+            "vEOG_std",
+            "vEOG_D_std",
+            "hEOG_L_mean",
+            "hEOG_std"
+          ],
+          "shap_top5": [
+            "vEOG_U_std",
+            "vEOG_std",
+            "vEOG_U_pos_area",
+            "vEOG_D_std",
+            "vEOG_U_neg_area"
+          ]
+        },
+        {
+          "val_row": 442,
+          "recording": "session1_sub14_multigrasp_MI",
+          "trial_index": 442,
+          "true_class": "Cylindrical",
+          "predicted_class": "Lumbrical",
+          "p_predicted": 0.44886702746950713,
+          "lime_local_pred": 0.4129039078086505,
+          "lime_score_r2": 0.8943766010638068,
+          "spearman_signed": 0.39639639639639646,
+          "spearman_signed_p": 0.01669236840000325,
+          "spearman_abs": 0.8198198198198199,
+          "top5_overlap": 4,
+          "top5_sign_agreement_on_shap_top5": 0.8,
+          "lime_top5": [
+            "hEOG_L_neg_area",
+            "hEOG_L_pos_area",
+            "hEOG_std",
+            "hEOG_ptp",
+            "hEOG_L_std"
+          ],
+          "shap_top5": [
+            "hEOG_L_neg_area",
+            "hEOG_std",
+            "hEOG_L_std",
+            "hEOG_L_slope",
+            "hEOG_ptp"
+          ]
+        },
+        {
+          "val_row": 3212,
+          "recording": "session2_sub17_multigrasp_MI",
+          "trial_index": 212,
+          "true_class": "Lumbrical",
+          "predicted_class": "Cylindrical",
+          "p_predicted": 0.4928449697273522,
+          "lime_local_pred": 0.4498019362135216,
+          "lime_score_r2": 0.8940310099137067,
+          "spearman_signed": -0.07181467181467181,
+          "spearman_signed_p": 0.6772494702365282,
+          "spearman_abs": 0.7438867438867439,
+          "top5_overlap": 3,
+          "top5_sign_agreement_on_shap_top5": 0.6,
+          "lime_top5": [
+            "hEOG_L_pos_area",
+            "hEOG_R_std",
+            "hEOG_L_std",
+            "hEOG_L_ptp",
+            "hEOG_L_neg_area"
+          ],
+          "shap_top5": [
+            "hEOG_R_std",
+            "hEOG_R_ptp",
+            "hEOG_R_neg_area",
+            "hEOG_L_ptp",
+            "hEOG_L_pos_area"
+          ]
+        }
+      ]
+    }
+  }
+}

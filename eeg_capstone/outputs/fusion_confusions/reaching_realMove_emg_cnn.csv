@@ -1,0 +1,8 @@
+,pred_Forward,pred_Backward,pred_Left,pred_Right,pred_Up,pred_Down,pred_Rest
+true_Forward,127,36,150,81,87,50,19
+true_Backward,3,450,25,8,5,53,6
+true_Left,16,44,454,8,8,10,10
+true_Right,106,83,64,110,47,112,28
+true_Up,133,49,127,96,114,17,14
+true_Down,31,75,11,58,3,340,32
+true_Rest,17,153,64,15,2,260,2789

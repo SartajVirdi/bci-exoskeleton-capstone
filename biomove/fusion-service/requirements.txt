@@ -1,0 +1,8 @@
+Flask==3.0.3
+Flask-SocketIO==5.3.6
+Flask-Cors==4.0.0
+# WebSocket transport for async_mode="threading" (the client forces transports: ['websocket'])
+simple-websocket==1.1.0
+# Same versions as the EEG_Capstone training venv (code/venv)
+numpy==2.0.2
+pandas==2.3.3

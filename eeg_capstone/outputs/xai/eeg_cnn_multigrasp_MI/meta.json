@@ -1,0 +1,44 @@
+{
+  "task": "multigrasp_MI",
+  "split": "val",
+  "n_val_trials": 4500,
+  "val_recordings": [
+    "session1_sub14_multigrasp_MI",
+    "session1_sub19_multigrasp_MI",
+    "session1_sub3_multigrasp_MI",
+    "session1_sub4_multigrasp_MI",
+    "session1_sub6_multigrasp_MI",
+    "session2_sub10_multigrasp_MI",
+    "session2_sub11_multigrasp_MI",
+    "session2_sub12_multigrasp_MI",
+    "session2_sub15_multigrasp_MI",
+    "session2_sub17_multigrasp_MI",
+    "session2_sub24_multigrasp_MI",
+    "session2_sub7_multigrasp_MI",
+    "session3_sub1_multigrasp_MI",
+    "session3_sub25_multigrasp_MI"
+  ],
+  "checkpoint": "models/eeg_multigrasp_MI_best.pt",
+  "checkpoint_md5": "30ffa555adef51706c9b4aea5fdf65d2",
+  "framework": "torch 2.8.0",
+  "device": "cpu",
+  "val_probs_max_abs_diff_vs_saved": 2.384185791015625e-07,
+  "val_accuracy": 0.5731111111111111,
+  "n_trials_per_class": {
+    "Cylindrical": 750,
+    "Spherical": 700,
+    "Lumbrical": 700,
+    "Rest": 2350
+  },
+  "n_correct_per_class": {
+    "Cylindrical": 108,
+    "Spherical": 0,
+    "Lumbrical": 134,
+    "Rest": 2337
+  },
+  "gradcam_layer": "backbone.depth_attention output (B,24,60,863)",
+  "gradcam_time_axis": "output t -> input samples t..t+74; plotted at centre (t+37)/312.5 s",
+  "montage": "mne standard_1005",
+  "topomap": "ok",
+  "mne": "1.8.0"
+}

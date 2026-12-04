@@ -1,0 +1,16 @@
+export const theme = {
+    background: '#0B0A0F',
+    backgroundLight: '#F5F5F5',
+    card: '#202025',
+    cardLight: '#FFFFFF',
+    accent: '#CECBF6',
+    accentDark: '#7F77DD',
+    success: '#34C759',
+    danger: '#FF3B30',
+    warning: '#FFCC00',
+    text: '#FFFFFF',
+    textDark: '#1E1E1E',
+    textMuted: '#999999',
+    border: '#2A2A2A',
+    borderLight: '#E5E5E5',
+};

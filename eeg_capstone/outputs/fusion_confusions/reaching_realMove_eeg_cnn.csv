@@ -1,0 +1,8 @@
+,pred_Forward,pred_Backward,pred_Left,pred_Right,pred_Up,pred_Down,pred_Rest
+true_Forward,0,0,0,0,0,0,550
+true_Backward,0,0,0,0,0,0,550
+true_Left,0,0,0,0,0,0,550
+true_Right,0,0,0,0,0,0,550
+true_Up,0,0,0,0,0,0,550
+true_Down,0,0,0,0,0,0,550
+true_Rest,0,0,0,0,0,0,3300

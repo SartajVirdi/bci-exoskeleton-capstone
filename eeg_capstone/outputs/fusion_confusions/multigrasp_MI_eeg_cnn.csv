@@ -1,0 +1,5 @@
+,pred_Cylindrical,pred_Spherical,pred_Lumbrical,pred_Rest
+true_Cylindrical,93,0,3,655
+true_Spherical,1,0,5,694
+true_Lumbrical,0,0,115,585
+true_Rest,10,0,1,2394

@@ -1,0 +1,75 @@
+# ===== OS / editors =====
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# ===== Secrets: never commit =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ===== Node / Expo / React Native =====
+node_modules/
+.expo/
+web-build/
+dist/
+npm-debug.*
+yarn-error.*
+*.tsbuildinfo
+.metro-health-check*
+
+# ===== eeg_capstone =====
+# Raw/processed dataset: not redistributed (192 GB)
+/eeg_capstone/data/
+/eeg_capstone/data_eog/
+# Regenerable caches and per-window prediction arrays
+*.npz
+/eeg_capstone/outputs/diag_cache/
+/eeg_capstone/outputs/eog_cache/
+/eeg_capstone/outputs/emg_ablation/cache/
+# Run logs (absolute local paths, noise)
+*.log
+# Machine-specific absolute symlinks
+/eeg_capstone/outputs/emg_noref/*_sandbox/splits
+# Superseded July artefacts / empty dirs / Word dumps
+/eeg_capstone/results/
+/eeg_capstone/notebooks/
+/eeg_capstone/paper/
+/eeg_capstone/code/*.docx
+
+# ===== biomove =====
+# Expo prebuild output (regenerate with `npx expo prebuild`)
+/biomove/client/android/
+/biomove/client/ios/
+
+# ===== LaTeX build products =====
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+*.toc
+/paper/main.pdf
+/report/main.pdf
+
+# ===== Exceptions =====
+# Frozen held-out test predictions replayed by biomove/fusion-service (real files, ~32 MB)
+!/eeg_capstone/outputs/emg_noref/fusion_sandbox/fusion/preds/*.npz

@@ -1,0 +1,802 @@
+{
+  "twist_MI": {
+    "Full": {
+      "setting": "rest [0.3, 0.2, 0.5, 0.0], move [0.0, 0.0, 0.4, 0.6]",
+      "val_balanced_accuracy": 0.5007440476190476,
+      "test_balanced_accuracy": 0.4841025641025641,
+      "test_ci95_subjects": [
+        0.4287115384615385,
+        0.545397435897436
+      ],
+      "full_minus_variant_ci95_subjects": null
+    },
+    "EEG only": {
+      "setting": "rest [0.4, 0.6, 0.0, 0.0], move [0.6, 0.4, 0.0, 0.0]",
+      "val_balanced_accuracy": 0.4319345238095238,
+      "test_balanced_accuracy": 0.4382051282051282,
+      "test_ci95_subjects": [
+        0.3974358974358974,
+        0.4841089743589743
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.020769230769230818,
+        0.072826923076923
+      ]
+    },
+    "EMG only": {
+      "setting": "rest [0.0, 0.0, 0.8, 0.2], move [0.0, 0.0, 0.4, 0.6]",
+      "val_balanced_accuracy": 0.38401785714285713,
+      "test_balanced_accuracy": 0.352051282051282,
+      "test_ci95_subjects": [
+        0.33,
+        0.37512820512820516
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.09025641025641029,
+        0.1782115384615385
+      ]
+    },
+    "eeg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.41508928571428566,
+      "test_balanced_accuracy": 0.4351282051282051,
+      "test_ci95_subjects": [
+        0.3856346153846154,
+        0.48769230769230765
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.006397435897435874,
+        0.08437179487179487
+      ]
+    },
+    "eeg_cnn + Rest bias": {
+      "setting": "b = -0.2",
+      "val_balanced_accuracy": 0.4225297619047619,
+      "test_balanced_accuracy": 0.4502564102564102,
+      "test_ci95_subjects": [
+        0.3968974358974359,
+        0.5076987179487179
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.0069230769230769745,
+        0.06076923076923074
+      ]
+    },
+    "eeg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.43375,
+      "test_balanced_accuracy": 0.44051282051282054,
+      "test_ci95_subjects": [
+        0.40102564102564103,
+        0.48231410256410256
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.011794871794871764,
+        0.08000641025641018
+      ]
+    },
+    "eeg_feat + Rest bias": {
+      "setting": "b = -1.1",
+      "val_balanced_accuracy": 0.4558928571428571,
+      "test_balanced_accuracy": 0.4679487179487179,
+      "test_ci95_subjects": [
+        0.42589102564102566,
+        0.5141153846153846
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.017435897435897463,
+        0.05692307692307691
+      ]
+    },
+    "emg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.34273809523809523,
+      "test_balanced_accuracy": 0.3343589743589743,
+      "test_ci95_subjects": [
+        0.32282051282051283,
+        0.3425641025641026
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.09897435897435897,
+        0.2074358974358974
+      ]
+    },
+    "emg_cnn + Rest bias": {
+      "setting": "b = +0.4",
+      "val_balanced_accuracy": 0.34988095238095235,
+      "test_balanced_accuracy": 0.34,
+      "test_ci95_subjects": [
+        0.32794871794871794,
+        0.3517948717948718
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.09205128205128199,
+        0.20308333333333325
+      ]
+    },
+    "emg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.33666666666666667,
+      "test_balanced_accuracy": 0.3335897435897435,
+      "test_ci95_subjects": [
+        0.3294871794871795,
+        0.33794871794871795
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.09512820512820519,
+        0.210525641025641
+      ]
+    },
+    "emg_feat + Rest bias": {
+      "setting": "b = -0.9",
+      "val_balanced_accuracy": 0.38285714285714284,
+      "test_balanced_accuracy": 0.34282051282051285,
+      "test_ci95_subjects": [
+        0.32282051282051283,
+        0.36180128205128204
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.08999358974358972,
+        0.19924999999999993
+      ]
+    }
+  },
+  "twist_realMove": {
+    "Full": {
+      "setting": "rest [0.0, 0.3, 0.7, 0.0], move [0.4, 0.1, 0.2, 0.3]",
+      "val_balanced_accuracy": 0.6319289372286551,
+      "test_balanced_accuracy": 0.5820592149035263,
+      "test_ci95_subjects": [
+        0.4853166666666667,
+        0.6820083333333333
+      ],
+      "full_minus_variant_ci95_subjects": null
+    },
+    "EEG only": {
+      "setting": "rest [0.0, 1.0, 0.0, 0.0], move [0.8, 0.2, 0.0, 0.0]",
+      "val_balanced_accuracy": 0.45687407983867406,
+      "test_balanced_accuracy": 0.4963792415169661,
+      "test_ci95_subjects": [
+        0.4734794156706507,
+        0.5196666666666667
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.005672638057218934,
+        0.1835634231536926
+      ]
+    },
+    "EMG only": {
+      "setting": "rest [0.0, 0.0, 0.6, 0.4], move [0.0, 0.0, 0.1, 0.9]",
+      "val_balanced_accuracy": 0.6220917570150414,
+      "test_balanced_accuracy": 0.5740286094477711,
+      "test_ci95_subjects": [
+        0.4783155046480744,
+        0.6730416666666664
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.01266983101391655,
+        0.029333333333333326
+      ]
+    },
+    "eeg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.3941149832343678,
+      "test_balanced_accuracy": 0.3855482368596141,
+      "test_ci95_subjects": [
+        0.35281217230879525,
+        0.4316781437125748
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.09926811377245513,
+        0.29866788090485696
+      ]
+    },
+    "eeg_cnn + Rest bias": {
+      "setting": "b = -0.9",
+      "val_balanced_accuracy": 0.45377370307087733,
+      "test_balanced_accuracy": 0.4741370592149035,
+      "test_ci95_subjects": [
+        0.4373583840251981,
+        0.507809730538922
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.013304890219560822,
+        0.2049008632138114
+      ]
+    },
+    "eeg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.4545254623631186,
+      "test_balanced_accuracy": 0.49612308715901526,
+      "test_ci95_subjects": [
+        0.4684391650099403,
+        0.5226666666666667
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.00794680638722562,
+        0.18435896414342623
+      ]
+    },
+    "eeg_feat + Rest bias": {
+      "setting": "b = -0.9",
+      "val_balanced_accuracy": 0.479742369910543,
+      "test_balanced_accuracy": 0.516397870924817,
+      "test_ci95_subjects": [
+        0.4872465018470037,
+        0.5523947604790418
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.03334262948207171,
+        0.17042499999999955
+      ]
+    },
+    "emg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.5924717035681808,
+      "test_balanced_accuracy": 0.47916699933466395,
+      "test_ci95_subjects": [
+        0.4198389391866996,
+        0.5458181636726546
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.05283230616302186,
+        0.15548373253493014
+      ]
+    },
+    "emg_cnn + Rest bias": {
+      "setting": "b = -0.4",
+      "val_balanced_accuracy": 0.601766222253178,
+      "test_balanced_accuracy": 0.4881377245508982,
+      "test_ci95_subjects": [
+        0.44051728912692545,
+        0.5373524783765802
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.020306083459323918,
+        0.1685031936127744
+      ]
+    },
+    "emg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.5072802449625943,
+      "test_balanced_accuracy": 0.5124351297405191,
+      "test_ci95_subjects": [
+        0.45122290170002566,
+        0.5670970059880238
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.0036659846972721148,
+        0.13652739043824696
+      ]
+    },
+    "emg_feat + Rest bias": {
+      "setting": "b = -0.9",
+      "val_balanced_accuracy": 0.6060721072851778,
+      "test_balanced_accuracy": 0.6192674650698603,
+      "test_ci95_subjects": [
+        0.5496660512308715,
+        0.6855569527611446
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.10484365348414151,
+        0.02608675981370602
+      ]
+    }
+  },
+  "multigrasp_MI": {
+    "Full": {
+      "setting": "rest [0.0, 1.0, 0.0, 0.0], move [0.2, 0.0, 0.7, 0.1]",
+      "val_balanced_accuracy": 0.38097416413373864,
+      "test_balanced_accuracy": 0.35999676404137126,
+      "test_ci95_subjects": [
+        0.3228388592615852,
+        0.40750975913621257
+      ],
+      "full_minus_variant_ci95_subjects": null
+    },
+    "EEG only": {
+      "setting": "rest [0.0, 1.0, 0.0, 0.0], move [0.9, 0.1, 0.0, 0.0]",
+      "val_balanced_accuracy": 0.41121377912867274,
+      "test_balanced_accuracy": 0.3945463943333451,
+      "test_ci95_subjects": [
+        0.3470804580290967,
+        0.4557381637415765
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.04988392857142855,
+        -0.020937888652464407
+      ]
+    },
+    "EMG only": {
+      "setting": "rest [0.0, 0.0, 1.0, 0.0], move [0.0, 0.0, 1.0, 0.0]",
+      "val_balanced_accuracy": 0.25983181357649443,
+      "test_balanced_accuracy": 0.2590119638521769,
+      "test_ci95_subjects": [
+        0.244109703765227,
+        0.275507662873654
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.06282172262667955,
+        0.1472309659501476
+      ]
+    },
+    "eeg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.3324741641337386,
+      "test_balanced_accuracy": 0.32088669913237156,
+      "test_ci95_subjects": [
+        0.27537745908221606,
+        0.38191964285714275
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.014301659293385158,
+        0.06237768845141147
+      ]
+    },
+    "eeg_cnn + Rest bias": {
+      "setting": "b = -1.1",
+      "val_balanced_accuracy": 0.5023647416413374,
+      "test_balanced_accuracy": 0.48289245366142836,
+      "test_ci95_subjects": [
+        0.41464307427679215,
+        0.5613135382059801
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.16571712662337662,
+        -0.07984943403501751
+      ]
+    },
+    "eeg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.34567223910840933,
+      "test_balanced_accuracy": 0.3359911327021846,
+      "test_ci95_subjects": [
+        0.3075340618050048,
+        0.368482479486214
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.0036880493575259412,
+        0.047273309804369036
+      ]
+    },
+    "eeg_feat + Rest bias": {
+      "setting": "b = -0.9",
+      "val_balanced_accuracy": 0.37890273556231,
+      "test_balanced_accuracy": 0.375817291626213,
+      "test_ci95_subjects": [
+        0.3424397014303186,
+        0.41684173800560664
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.03152651515151514,
+        -0.0015891347025068017
+      ]
+    },
+    "emg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.25983181357649443,
+      "test_balanced_accuracy": 0.2590119638521769,
+      "test_ci95_subjects": [
+        0.244109703765227,
+        0.275507662873654
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.06282172262667955,
+        0.1472309659501476
+      ]
+    },
+    "emg_cnn + Rest bias": {
+      "setting": "b = -0.4",
+      "val_balanced_accuracy": 0.28202532928064844,
+      "test_balanced_accuracy": 0.2683032780369664,
+      "test_ci95_subjects": [
+        0.2501821244001477,
+        0.2877936221862394
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.051490826974556377,
+        0.14072760499702072
+      ]
+    },
+    "emg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.25523150962512664,
+      "test_balanced_accuracy": 0.2514706497662556,
+      "test_ci95_subjects": [
+        0.24952380952380954,
+        0.25358955315513243
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.07056158996919608,
+        0.156672134551495
+      ]
+    },
+    "emg_feat + Rest bias": {
+      "setting": "b = -1.1",
+      "val_balanced_accuracy": 0.27653343465045593,
+      "test_balanced_accuracy": 0.2664003395927497,
+      "test_ci95_subjects": [
+        0.2547666353006301,
+        0.27652069981038724
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.05429615538190277,
+        0.14467909323875736
+      ]
+    }
+  },
+  "multigrasp_realMove": {
+    "Full": {
+      "setting": "rest [0.1, 0.0, 0.6, 0.3], move [0.5, 0.0, 0.1, 0.4]",
+      "val_balanced_accuracy": 0.8017307692307692,
+      "test_balanced_accuracy": 0.7844444444444445,
+      "test_ci95_subjects": [
+        0.7177743055555557,
+        0.8409722222222222
+      ],
+      "full_minus_variant_ci95_subjects": null
+    },
+    "EEG only": {
+      "setting": "rest [0.0, 1.0, 0.0, 0.0], move [0.8, 0.2, 0.0, 0.0]",
+      "val_balanced_accuracy": 0.5220512820512822,
+      "test_balanced_accuracy": 0.5406944444444445,
+      "test_ci95_subjects": [
+        0.4815173611111111,
+        0.604454861111111
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.18206250000000004,
+        0.29847222222222225
+      ]
+    },
+    "EMG only": {
+      "setting": "rest [0.0, 0.0, 0.5, 0.5], move [0.0, 0.0, 0.4, 0.6]",
+      "val_balanced_accuracy": 0.7589102564102566,
+      "test_balanced_accuracy": 0.7544444444444444,
+      "test_ci95_subjects": [
+        0.6973506944444444,
+        0.8081944444444444
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.00513541666666669,
+        0.05347222222222214
+      ]
+    },
+    "eeg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.371474358974359,
+      "test_balanced_accuracy": 0.38902777777777775,
+      "test_ci95_subjects": [
+        0.34110763888888884,
+        0.45209722222222215
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.32428472222222215,
+        0.46195138888888876
+      ]
+    },
+    "eeg_cnn + Rest bias": {
+      "setting": "b = -1.1",
+      "val_balanced_accuracy": 0.5242628205128205,
+      "test_balanced_accuracy": 0.5619444444444445,
+      "test_ci95_subjects": [
+        0.50875,
+        0.6147256944444445
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.16207291666666668,
+        0.2823611111111112
+      ]
+    },
+    "eeg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.4190064102564103,
+      "test_balanced_accuracy": 0.44180555555555556,
+      "test_ci95_subjects": [
+        0.4005520833333333,
+        0.48208680555555555
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.27762152777777777,
+        0.39819791666666665
+      ]
+    },
+    "eeg_feat + Rest bias": {
+      "setting": "b = -1.1",
+      "val_balanced_accuracy": 0.4592307692307693,
+      "test_balanced_accuracy": 0.4836111111111111,
+      "test_ci95_subjects": [
+        0.44416666666666665,
+        0.5218124999999999
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.23901736111111108,
+        0.3541701388888888
+      ]
+    },
+    "emg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.7120833333333333,
+      "test_balanced_accuracy": 0.7393055555555555,
+      "test_ci95_subjects": [
+        0.6791666666666667,
+        0.7918090277777777
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.007913194444444355,
+        0.08557291666666662
+      ]
+    },
+    "emg_cnn + Rest bias": {
+      "setting": "b = -0.0",
+      "val_balanced_accuracy": 0.7120833333333333,
+      "test_balanced_accuracy": 0.7393055555555555,
+      "test_ci95_subjects": [
+        0.6791666666666667,
+        0.7918090277777777
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.007913194444444355,
+        0.08557291666666662
+      ]
+    },
+    "emg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.696025641025641,
+      "test_balanced_accuracy": 0.6723611111111111,
+      "test_ci95_subjects": [
+        0.6012361111111111,
+        0.7405555555555556
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.07527430555555556,
+        0.1515277777777777
+      ]
+    },
+    "emg_feat + Rest bias": {
+      "setting": "b = -0.8",
+      "val_balanced_accuracy": 0.7218269230769231,
+      "test_balanced_accuracy": 0.6881944444444444,
+      "test_ci95_subjects": [
+        0.6180520833333334,
+        0.7526458333333332
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.06374652777777776,
+        0.12903472222222215
+      ]
+    }
+  },
+  "reaching_MI": {
+    "Full": {
+      "setting": "rest -, move [0.9, 0.0, 0.1, 0.0]",
+      "val_balanced_accuracy": 0.2204761904761905,
+      "test_balanced_accuracy": 0.19999999999999998,
+      "test_ci95_subjects": [
+        0.17722222222222225,
+        0.22888888888888892
+      ],
+      "full_minus_variant_ci95_subjects": null
+    },
+    "EEG only": {
+      "setting": "rest -, move [1.0, 0.0, 0.0, 0.0]",
+      "val_balanced_accuracy": 0.2176190476190476,
+      "test_balanced_accuracy": 0.19555555555555557,
+      "test_ci95_subjects": [
+        0.17277777777777778,
+        0.22277777777777777
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.0005555555555555591,
+        0.009999999999999981
+      ]
+    },
+    "EMG only": {
+      "setting": "rest -, move [0.0, 0.0, 0.8, 0.2]",
+      "val_balanced_accuracy": 0.18857142857142853,
+      "test_balanced_accuracy": 0.18944444444444444,
+      "test_ci95_subjects": [
+        0.18000000000000002,
+        0.19999999999999998
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.012222222222222218,
+        0.034458333333333285
+      ]
+    },
+    "eeg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.2176190476190476,
+      "test_balanced_accuracy": 0.19555555555555557,
+      "test_ci95_subjects": [
+        0.17277777777777778,
+        0.22277777777777777
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.0005555555555555591,
+        0.009999999999999981
+      ]
+    },
+    "eeg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.18476190476190477,
+      "test_balanced_accuracy": 0.1838888888888889,
+      "test_ci95_subjects": [
+        0.1688888888888889,
+        0.205
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.003888888888888913,
+        0.026666666666666644
+      ]
+    },
+    "emg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.1823809523809524,
+      "test_balanced_accuracy": 0.1738888888888889,
+      "test_ci95_subjects": [
+        0.15833333333333333,
+        0.18888888888888888
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.0044444444444444176,
+        0.05280555555555544
+      ]
+    },
+    "emg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.17761904761904765,
+      "test_balanced_accuracy": 0.1877777777777778,
+      "test_ci95_subjects": [
+        0.17499999999999996,
+        0.20444444444444446
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.018333333333333313,
+        0.041111111111111126
+      ]
+    }
+  },
+  "reaching_realMove": {
+    "Full": {
+      "setting": "rest [0.0, 0.0, 0.9, 0.1], move [0.4, 0.1, 0.2, 0.3]",
+      "val_balanced_accuracy": 0.5329870129870129,
+      "test_balanced_accuracy": 0.5558441558441559,
+      "test_ci95_subjects": [
+        0.49952056277056267,
+        0.617099567099567
+      ],
+      "full_minus_variant_ci95_subjects": null
+    },
+    "EEG only": {
+      "setting": "rest [0.0, 1.0, 0.0, 0.0], move [0.7, 0.3, 0.0, 0.0]",
+      "val_balanced_accuracy": 0.1894805194805195,
+      "test_balanced_accuracy": 0.18506493506493507,
+      "test_ci95_subjects": [
+        0.17450216450216452,
+        0.1971439393939394
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.31635714285714284,
+        0.4298268398268398
+      ]
+    },
+    "EMG only": {
+      "setting": "rest [0.0, 0.0, 0.8, 0.2], move [0.0, 0.0, 0.5, 0.5]",
+      "val_balanced_accuracy": 0.5247619047619049,
+      "test_balanced_accuracy": 0.5504329004329004,
+      "test_ci95_subjects": [
+        0.4993874458874459,
+        0.6063787878787877
+      ],
+      "full_minus_variant_ci95_subjects": [
+        -0.011646103896103932,
+        0.020045454545454467
+      ]
+    },
+    "eeg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.14285714285714285,
+      "test_balanced_accuracy": 0.14285714285714285,
+      "test_ci95_subjects": [
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.3566634199134198,
+        0.4742424242424242
+      ]
+    },
+    "eeg_cnn + Rest bias": {
+      "setting": "b = -1.4",
+      "val_balanced_accuracy": 0.19978354978354979,
+      "test_balanced_accuracy": 0.2032900432900433,
+      "test_ci95_subjects": [
+        0.18813852813852813,
+        0.21935281385281383
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.2921645021645023,
+        0.41797186147186144
+      ]
+    },
+    "eeg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.20363636363636364,
+      "test_balanced_accuracy": 0.20112554112554112,
+      "test_ci95_subjects": [
+        0.18458766233766233,
+        0.21870238095238095
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.3019209956709956,
+        0.41134632034632035
+      ]
+    },
+    "eeg_feat + Rest bias": {
+      "setting": "b = -1.5",
+      "val_balanced_accuracy": 0.24909090909090909,
+      "test_balanced_accuracy": 0.25268398268398273,
+      "test_ci95_subjects": [
+        0.22241991341991343,
+        0.2839047619047619
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.24636255411255414,
+        0.36524242424242426
+      ]
+    },
+    "emg_cnn": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.4987878787878789,
+      "test_balanced_accuracy": 0.5283982683982684,
+      "test_ci95_subjects": [
+        0.4797272727272726,
+        0.5816915584415584
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.003808441558441564,
+        0.05181926406926401
+      ]
+    },
+    "emg_cnn + Rest bias": {
+      "setting": "b = +0.1",
+      "val_balanced_accuracy": 0.4991341991341991,
+      "test_balanced_accuracy": 0.5288744588744588,
+      "test_ci95_subjects": [
+        0.4803701298701299,
+        0.5822575757575759
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.0036352813852813,
+        0.05104004329004335
+      ]
+    },
+    "emg_feat": {
+      "setting": "uncalibrated",
+      "val_balanced_accuracy": 0.4163203463203463,
+      "test_balanced_accuracy": 0.41549783549783553,
+      "test_ci95_subjects": [
+        0.36478571428571427,
+        0.46499891774891766
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.10060497835497834,
+        0.1793614718614719
+      ]
+    },
+    "emg_feat + Rest bias": {
+      "setting": "b = -1.7",
+      "val_balanced_accuracy": 0.4635497835497836,
+      "test_balanced_accuracy": 0.477012987012987,
+      "test_ci95_subjects": [
+        0.41103246753246764,
+        0.5442997835497836
+      ],
+      "full_minus_variant_ci95_subjects": [
+        0.0425108225108225,
+        0.11671320346320355
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "task": "reaching",
+  "paradigm": "MI",
+  "classes": [
+    "Forward",
+    "Backward",
+    "Left",
+    "Right",
+    "Up",
+    "Down"
+  ],
+  "selected": {
+    "band": "0.1-30",
+    "C": 0.01
+  },
+  "grid": [
+    {
+      "band": "0.5-10",
+      "C": 0.01,
+      "val_balanced_accuracy": 0.20714285714285716
+    },
+    {
+      "band": "0.5-10",
+      "C": 0.1,
+      "val_balanced_accuracy": 0.2042857142857143
+    },
+    {
+      "band": "0.5-10",
+      "C": 1.0,
+      "val_balanced_accuracy": 0.20809523809523808
+    },
+    {
+      "band": "0.5-10",
+      "C": 10.0,
+      "val_balanced_accuracy": 0.2023809523809524
+    },
+    {
+      "band": "0.5-20",
+      "C": 0.01,
+      "val_balanced_accuracy": 0.20476190476190478
+    },
+    {
+      "band": "0.5-20",
+      "C": 0.1,
+      "val_balanced_accuracy": 0.20666666666666667
+    },
+    {
+      "band": "0.5-20",
+      "C": 1.0,
+      "val_balanced_accuracy": 0.20952380952380953
+    },
+    {
+      "band": "0.5-20",
+      "C": 10.0,
+      "val_balanced_accuracy": 0.20857142857142855
+    },
+    {
+      "band": "0.1-30",
+      "C": 0.01,
+      "val_balanced_accuracy": 0.23714285714285713
+    },
+    {
+      "band": "0.1-30",
+      "C": 0.1,
+      "val_balanced_accuracy": 0.23142857142857143
+    },
+    {
+      "band": "0.1-30",
+      "C": 1.0,
+      "val_balanced_accuracy": 0.2247619047619048
+    },
+    {
+      "band": "0.1-30",
+      "C": 10.0,
+      "val_balanced_accuracy": 0.22142857142857142
+    }
+  ],
+  "no_test": true,
+  "seed": 42
+}

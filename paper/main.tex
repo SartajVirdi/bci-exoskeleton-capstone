@@ -1,0 +1,465 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{shapes.symbols,shapes.geometric,arrows.meta,positioning,fit,backgrounds,calc}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\newcommand{\bal}{balanced accuracy}
+\begin{document}
+
+% TITLE CHANGED: the dataset has 6 reaching directions, 3 grasps and 2 twists evaluated as
+% separate classification tasks; "six-degree-of-freedom control" is not something we evaluate.
+\title{Hybrid EEG--EMG--EOG Decision-Level Fusion for Upper-Limb Movement Decoding in Exoskeleton Control: A Leak-Free Evaluation}
+
+\author{
+\IEEEauthorblockN{
+Sartaj Singh Virdi, Agamdeep Singh, Chirag Gupta, Sanchita Sharma, Nimish Agrawal, Sachin Kansal
+}
+\IEEEauthorblockA{
+\textit{Computer Science Engineering Department} \\
+\textit{Thapar Institute of Engineering \& Technology}\\
+Patiala, Punjab, India
+}}
+
+\maketitle
+
+\begin{abstract}
+Decoding upper-limb movement from non-invasive signals is a prerequisite for BCI-driven exoskeletons, but reported accuracies are hard to trust when trials from one recording appear in both training and test data. We study a lightweight hybrid framework that fuses EEG, EMG and EOG at the decision level on the multimodal dataset of Jeong et al. (25 subjects, three sessions; reaching, twist and multigrasp; real movement (RM) and motor imagery (MI)). Five branches (LMDA-Net and band-power regression for EEG, LMDA-Net and time-domain features for EMG on the six signal electrodes, gaze features for EOG) are combined by a two-stage weighted fusion whose weights are tuned on validation recordings only. Evaluation is split by recording (session held out), reports balanced accuracy against chance with bootstrap 95\% confidence intervals, and scores the test set once. The five-branch fusion reaches balanced accuracies of 0.619, 0.805 and 0.564 in RM and 0.496, 0.516 and 0.213 in MI (twist, multigrasp, reaching). Three findings follow. First, the best modality flips between paradigms: EMG dominates RM, EOG dominates MI. Second, EOG information in MI is concentrated in the first two seconds after the trial trigger, consistent with a gaze response time-locked to the trial start rather than decoded motor intent. Third, a large part of the fusion gain over the best single branch is Rest-threshold calibration; a gain beyond calibration is clear for multigrasp RM ($+0.096$, 95\% CI $[0.064, 0.129]$) and small for reaching RM ($+0.027$, $[0.004, 0.051]$).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Brain--computer interface, deep learning, electroencephalography (EEG), electromyography (EMG), electrooculography (EOG), decision-level fusion, exoskeleton, explainability
+\end{IEEEkeywords}
+
+\section{Introduction}
+The reconstruction of natural multi-degree upper-limb movements from non-invasive physiological signals is still a major challenge in assistive robotics and neuro-rehabilitation. Individual biosignals provide complementary information on human motor intention but have intrinsic limitations. Electromyography (EMG) provides temporally accurate information on muscular activation and is therefore well suited for decoding executed movements. However, its performance is limited by muscle fatigue, inter-subject variability and electrode displacement. Electrooculography (EOG) provides reliable information about the dynamics of horizontal and vertical eye movements, which are associated with motor intent. It is a lightweight and non-invasive alternative for intuitively decoding movement, but its discriminative capability is limited when used alone. In contrast, electroencephalography (EEG) directly reflects cortical motor activity, providing useful information to decode voluntary movements and motor imagery, but presents a low signal-to-noise ratio and high inter-session variability.
+
+This work builds a lightweight multimodal upper-limb decoder from five modality-specific branches and a two-stage weighted decision-level fusion (Fig.~\ref{fig:overall_architecture}). Real Movement (RM) and Motor Imagery (MI) are modelled separately for each task. The framework is evaluated on the publicly available GigaScience multimodal dataset \cite{Jeong2020,JeongData2020}, which holds synchronised EEG, EMG and EOG recordings from 25 healthy participants over three sessions (82{,}500 trials).
+
+A second aim is methodological. Offline decoding results are easily inflated by random trial-level splits, by accuracy under a dominant Rest class, and by single-run test selection. We therefore split by recording, report balanced accuracy against the chance level of each task with bootstrap confidence intervals, tune every free parameter on validation data only, and score the test set once.
+
+\subsection*{\textit{Contributions and novelty}}
+\begin{itemize}
+    \item \textbf{EOG as a full decoding branch next to EEG and EMG.} Prior EEG/EOG interfaces use EOG for command selection or safety interruption \cite{Witkowski2014,Nann2020,Catalan2023}. Here EOG is trained as an independent movement-class decoder on the same trials as EEG and EMG, and fused with them.
+    \item \textbf{A leak-free, chance-referenced protocol.} A shared recording-level split across all branches, balanced accuracy with chance levels, paired bootstrap confidence intervals, validation-only tuning and a single test scoring (Section~\ref{sec:protocol}). We show how the headline numbers change relative to our earlier random-split runs (Section~\ref{sec:sota}).
+    \item \textbf{A decomposition of the fusion gain.} We separate the gain of fusion over the best single branch into Rest-threshold calibration and a residual (Table~\ref{tab:ablation}). In two of the five conditions that contain a Rest class (twist RM, multigrasp MI) a single branch with a tuned Rest bias matches or beats the four-branch fusion, and in a third (twist MI) the difference is within noise.
+    \item \textbf{A diagnosis of what EOG decodes in imagery.} EOG beats EEG and EMG in MI, yet its information sits in the first two seconds after the trial trigger (Table~\ref{tab:cue}). We interpret this as a gaze response time-locked to the trial start and discuss what it means for deployment (Section~\ref{sec:discussion}).
+    \item \textbf{Why fusion is needed, shown with data.} No single modality wins in all conditions (Table~\ref{tab:main}), and fusion beats the validation-selected single branch in five of six conditions with confidence intervals excluding zero (Table~\ref{tab:paired}); Section~\ref{sec:why} gives the full argument, including where fusion does \emph{not} help.
+    \item \textbf{Explainability.} Grad-CAM for the convolutional branches, SHAP and LIME for the feature branches (Section~\ref{sec:xai}).
+\end{itemize}
+
+\subsection*{\textit{Motivation}}
+The primary motivation of this work is to improve functional independence and quality of life for individuals with upper-limb impairments. The inability to perform routine activities not only limits physical autonomy but also has significant psychological and social consequences. Developing intuitive brain-computer interface (BCI) systems capable of accurately interpreting human motor intention is therefore essential for enabling natural interaction with assistive devices and enhancing rehabilitation outcomes.
+
+\begin{itemize}
+    \item
+    \textbf{Rehabilitation and Assistive Control:} The proposed framework investigates the complementary characteristics of EEG, EMG, and EOG signals for upper-limb movement decoding. By developing lightweight modality-specific models, the framework aims to improve movement-intention recognition while providing a computationally efficient foundation for future multimodal assistive and rehabilitation systems.
+
+    \item \textbf{Human--Machine Interaction:} Accurate decoding of neural, muscular, and ocular activities has significant potential for next-generation human--machine interfaces. Reliable interpretation of user intent can enable intuitive control of assistive robots, upper-limb prostheses, wearable exoskeletons, and teleoperation systems, while reducing the limitations associated with relying on a single physiological modality.
+\end{itemize}
+
+\section{Related Work}
+Non-invasive physiological-signal-based human--machine interfaces have become an important research direction for upper-limb rehabilitation, prosthetic control, and assistive robotics. Sarhan et al.~\cite{Sarhan2023} reviewed EEG-, EMG-, and hybrid EEG--EMG-based control schemes for upper-limb rehabilitation robots and emphasized the complementary roles of neural and muscular information in rehabilitation-oriented human--robot interaction. Kansal et al.~\cite{KansalDLAmput2023} demonstrated the feasibility of EEG-based control for a low-cost upper-limb prosthesis by combining a genetic-algorithm-optimized LSTM with a three-degree-of-freedom 3-D printed prosthetic arm. Castro-Moncada et al.~\cite{CastroMoncada2025} developed an EEG-driven upper-limb elbow rehabilitation exoskeleton and reported real-time EEG-based therapy selection combined with proportional--derivative trajectory control. % NOTE: the Mallampalli et al. [3] sentence was removed: that reference was not in the reference list.
+These studies demonstrate the practical potential of physiological signals for assistive robotics, while also indicating that reliable movement-intention decoding remains a fundamental requirement for effective closed-loop control.
+
+EEG-based motor BCIs provide a direct non-invasive measure of cortical activity associated with motor execution and motor imagery. Wang et al.~\cite{Wang2023EEGBCI} provided a comprehensive review of EEG-based upper-limb motor BCIs, covering experimental paradigms, movement decoding techniques, and application systems, while identifying target-user variability, environmental robustness, multi-limb control, and multimodal fusion as important directions for practical systems. Orban et al.~\cite{Orban2022} similarly reviewed EEG-based BCIs for rehabilitation and discussed the complete pipeline from signal acquisition and preprocessing to pattern recognition and control. Kansal et al.~\cite{KansalArm2023} proposed a deep-learning approach for predicting upper-limb movements from EEG signals, using a GA-LSTM architecture as a basis for future exoskeleton control. Khoshkhooy Titkanlou et al.~\cite{Titkanlou2025} further investigated CNN--LSTM and CNN--Transformer architectures for motor-imagery EEG classification and reported improved performance through data augmentation. These studies establish EEG as a valuable source of motor-intention information, particularly for motor imagery, but the low signal-to-noise ratio and non-stationarity of EEG remain important challenges for reliable fine-grained movement decoding.
+
+The difficulty becomes more pronounced when multiple movements originate from the same upper limb because the corresponding cortical representations can be spatially close. Liyanage et al.~\cite{Liyanage2025} addressed this problem using a temporal-attention-based hierarchical Transformer for same-limb motor-imagery classification. Their architecture employed low- and high-level Transformer stages to identify informative temporal segments and achieved 54.07\% accuracy for four same-limb MI classes, demonstrating the difficulty of distinguishing closely related movements. Su et al.~\cite{Su2026} provided a recent systematic review of upper-limb MI--EEG decoding and similarly identified low signal-to-noise ratio, non-stationarity, and the difficulty of distinguishing fine movements within the same limb as persistent challenges. Dong et al.~\cite{Dong2026} addressed fine-grained unilateral upper-limb decoding by introducing CATA-Net, which combines modality-specific EEG and EMG encoders with symmetric cross-modal attention; the study reported improvements for both real-movement and motor-imagery tasks. These works indicate that increasingly expressive temporal and cross-modal representations are required for fine-grained upper-limb movement recognition.
+
+EMG provides a complementary perspective because it captures peripheral neuromuscular activation and can provide information closely related to movement execution. Zaim et al.~\cite{Zaim2025} systematically reviewed machine-learning- and deep-learning-based myoelectric control systems using EEG and EMG for upper-limb rehabilitation and identified CNNs, LSTMs, and SVMs among the commonly used approaches, while emphasizing robustness, computational complexity, and real-time applicability as continuing challenges. Sul et al.~\cite{Sul2025} reviewed the complete EMG processing pipeline for exoskeleton development, including signal acquisition, artifact suppression, filtering, feature extraction, machine learning, and multimodal sensing. Lu et al.~\cite{Lu2024} reviewed surface-EMG-based movement-intention recognition for exoskeleton systems and highlighted the strong relationship between EMG and movement intention. C{\^o}t{\'e}-Allard et al.~\cite{CoteAllard2019} demonstrated that deep learning and transfer learning can automatically learn discriminative EMG representations across users, achieving high offline gesture-recognition performance while reducing the amount of subject-specific data required. Sedighi et al.~\cite{Sedighi2024} extended EMG-based decoding toward proportional control by using a CNN--LSTM architecture to estimate upper-limb exoskeleton joint trajectories from EMG signals, demonstrating robustness across movement speeds, payloads, and electrode-placement variations.
+
+Although EMG can provide temporally precise information about muscular activation, its performance can be affected by electrode placement, muscle fatigue, residual muscle activity, and inter-subject variability. Zhou and Alici~\cite{Zhou2022} reviewed non-invasive hybrid HMI systems for upper-limb prostheses and found that sEMG is the dominant modality in many hybrid configurations, particularly in combination with IMUs. They concluded that hybrid sensing can enrich user-intention information but that dedicated fusion models and robust architectures are still required. Prakash et al.~\cite{Prakash2026} similarly reviewed EMG, EEG, and hybrid prosthetic-control systems and emphasized that multimodal integration can exploit complementary neural and muscular information while identifying dataset heterogeneity, inconsistent evaluation protocols, and real-time deployment as major challenges. Bandes and Koike~\cite{Bandes2026} reached a similar conclusion through a systematic review of AI-based upper-limb movement classification, reporting a strong predominance of EEG-only studies and comparatively fewer EEG--EMG investigations.
+
+Multimodal physiological interfaces have therefore been investigated to overcome the limitations of individual biosignals. Shi et al.~\cite{Shi2022} proposed a multimodal human--exoskeleton interface that fuses EEG and sEMG activity for rehabilitation training. Bibb{\`o} et al.~\cite{Bibbo2026} developed a multimodal EEG--EMG interface for a passive upper-limb exoskeleton, using a CNN--LSTM architecture for motor-gesture classification and demonstrating real-time inference with an average classification accuracy of 90\%. Kumar et al.~\cite{Kumar2026} proposed MViT-DTCNet for EEG--EMG motor-imagery classification in a robotic hand-exoskeleton setting, combining a multimodal vision Transformer with dilated temporal convolutions and reporting 96.40\% accuracy. Zheng et al.~\cite{Zheng2026} proposed a graph-convolution-based EEG--EMG framework in which learnable graph edges model cross-modal and within-modality relationships; the method achieved 93.17\% accuracy on a public multimodal upper-limb dataset. These studies demonstrate that EEG--EMG fusion can improve decoding by combining cortical and muscular information, but they predominantly rely on feature-level or intermediate fusion architectures.
+
+Recent work has increasingly focused on more sophisticated multimodal architectures. Wang et al.~\cite{Wang2027ESWA} proposed a hierarchical multimodal framework combining sEMG, inertial, and force information through an MMTM-based fusion mechanism followed by a Conv-Mamba-LSTM decoder for continuous motion-intention perception. Wang et al.~\cite{Wang2025Measurement} proposed a brain-inspired decision-making framework that combines sEMG and joint-angle information through hierarchical multimodal fusion and a hybrid hierarchical liquid-state-machine architecture for upper-limb exoskeleton assistance. Li et al.~\cite{Li2026} developed a multi-sensor information-fusion framework for exoskeleton-assisted telerehabilitation, combining sEMG, force myography, and human--robot interaction force to assess rehabilitation states. Meeran~\cite{Meeran2026} introduced a cross-modal Transformer for simultaneous EMG--EEG--IMU activity recognition, using modality-specific CNN encoders and bidirectional cross-modal attention. Although the latter study reported strong performance, it was evaluated on a simulated dataset rather than real participant recordings, limiting direct clinical generalization.
+
+Other studies demonstrate the value of incorporating EOG as an additional source of complementary information. Witkowski et al.~\cite{Witkowski2014} introduced a hybrid EEG/EOG brain--neural interface for hand-exoskeleton control and showed that EOG could be used to interrupt unintended EEG-driven grasping motions, substantially improving safety. Nann et al.~\cite{Nann2020} extended the EEG/EOG paradigm to bilateral hand-exoskeleton control, using EEG for grasping and prolonged horizontal EOG movements for selecting and releasing the corresponding exoskeleton. Their results demonstrated the feasibility and safety of bilateral hybrid control. L{\'o}pez et al.~\cite{Lopez2023} systematically compared classical machine-learning approaches for EOG-based human--computer interfaces, including KNN, SVM, ANN, thresholding, and ensemble voting methods, and found machine-learning-based approaches to be more robust for continuous EOG interaction. Catal{\'a}n et al.~\cite{Catalan2023} further demonstrated hybrid EEG/EOG control of an upper-limb exoskeleton during activities of daily living and showed that users could operate the system reliably in both synchronous and asynchronous modes. These studies establish EOG as a useful complementary signal for assistive interaction, particularly for command confirmation, safety, and intuitive control, but EOG has generally been investigated as an auxiliary modality rather than as one component of a unified EEG--EMG--EOG movement-decoding framework.
+
+The development of multimodal assistive systems is also closely connected to advances in exoskeleton hardware and real-world human--robot interaction. Pires et al.~\cite{Pires2025} reviewed upper-limb exoskeletons across rehabilitation, industrial, and assistive applications and emphasized the need for improved human--machine compatibility and control. Ruan~\cite{Ruan2025} similarly surveyed upper-limb exoskeleton technologies and identified motion-intention recognition, trajectory planning, and human--computer interaction as central components of practical systems. Sarkar et al.~\cite{Sarkar2026} introduced a longitudinal multimodal dataset for EEG-controlled lower-limb exoskeleton control, further demonstrating the increasing importance of multimodal datasets for evaluating practical BCI systems. These studies reinforce that physiological-signal decoding cannot be considered independently of the requirements of real-time assistive hardware.
+
+A particularly important resource for multimodal upper-limb movement decoding is the dataset introduced by Jeong et al.~\cite{Jeong2020}. The dataset contains synchronized 60-channel EEG, 7-channel EMG, and 4-channel EOG recordings from 25 healthy participants across three recording sessions, resulting in 82{,}500 trials. It includes 11 intuitive upper-extremity movement tasks covering six arm-reaching directions, three hand-grasping patterns, and two wrist-twisting movements, with both real-movement and motor-imagery paradigms. The authors designed the dataset specifically to address the lack of large, uniform datasets containing multiple intuitive upper-limb movements and synchronized multimodal physiological signals. The multiple recording sessions additionally make the dataset suitable for investigating inter-session and inter-subject variability.
+
+Despite these advances, several gaps remain. First, few studies investigate the simultaneous contribution of EEG, EMG, and EOG on the same trials. Second, recent multimodal methods frequently employ computationally intensive intermediate or cross-modal feature fusion, which can increase model complexity and reduce the transparency of individual modality contributions. Third, EOG has primarily been used for command selection, safety confirmation, or artifact-related applications rather than being treated as an independent movement-decoding modality alongside EEG and EMG, and it is rarely examined for what it actually encodes. Fourth, reported accuracies are often given without chance levels, confidence intervals, or a statement of whether trials from one recording are shared between training and test data. These observations motivate the present work, which develops independent lightweight branches for EEG, EMG, and EOG, models Real Movement and Motor Imagery independently, combines the branch predictions by weighted decision-level fusion, and evaluates them under a recording-level, chance-referenced protocol.
+
+\section{Methodology}
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\footnotesize, >=Stealth,
+  box/.style={draw=black!70,rounded corners=3pt,fill=white,align=center,inner sep=3pt,minimum height=0.85cm},
+  prep/.style={box,fill=black!4,minimum width=3.9cm},
+  eegc/.style={box,fill=blue!12,minimum width=3.4cm},
+  emgc/.style={box,fill=orange!18,minimum width=3.4cm},
+  eogc/.style={box,fill=green!15,minimum width=3.4cm},
+  fus/.style={box,fill=violet!12,minimum width=3.6cm},
+  arr/.style={->,thick,black!70}]
+% dataset
+\node[box,minimum width=3.2cm,minimum height=6.9cm,fill=yellow!10,align=center] (ds) at (0,0)
+ {\textbf{Jeong et al.}\\\textbf{multimodal dataset}\\[3pt]25 subjects\\3 sessions\\2500 Hz\\[3pt]RM $|$ MI\\[3pt]Reaching\\Twist\\Multigrasp\\[3pt]\scriptsize EEG 60 ch\\EMG 7 ch, EOG 4 ch};
+% icons ---------------------------------------------------------------
+% EEG: brain-like cloud
+\node[cloud,cloud puffs=10,draw=blue!60!black,fill=blue!15,thick,minimum width=1.5cm,minimum height=1.0cm,aspect=1.6] (icoeeg) at (3.2,2.6) {};
+\draw[blue!60!black,thick] (2.7,2.6) .. controls (3.0,2.9) and (3.1,2.3) .. (3.4,2.65) .. controls (3.55,2.8) and (3.6,2.5) .. (3.7,2.6);
+\node[font=\sffamily\bfseries\footnotesize,blue!60!black] at (3.2,1.85) {EEG};
+% EMG: burst waveform
+\begin{scope}[shift={(2.45,0)}]
+\draw[orange!70!black,thick] (0,0) -- (0.15,0) -- (0.25,0.35) -- (0.35,-0.4) -- (0.45,0.5) -- (0.55,-0.45) -- (0.65,0.35) -- (0.75,-0.25) -- (0.85,0.15) -- (0.95,0) -- (1.5,0);
+\draw[orange!70!black,thin] (0,-0.62) rectangle (1.5,0.62);
+\end{scope}
+\node[font=\sffamily\bfseries\footnotesize,orange!70!black] at (3.2,-0.9) {EMG};
+% EOG: eye
+\begin{scope}[shift={(3.2,-2.6)}]
+\draw[green!50!black,thick,fill=white] (-0.7,0) .. controls (-0.3,0.55) and (0.3,0.55) .. (0.7,0) .. controls (0.3,-0.55) and (-0.3,-0.55) .. (-0.7,0);
+\fill[green!50!black] (0,0) circle (0.2);
+\fill[white] (0.06,0.06) circle (0.05);
+\end{scope}
+\node[font=\sffamily\bfseries\footnotesize,green!50!black] at (3.2,-3.25) {EOG};
+% arrows from dataset
+\draw[arr] (ds.east |- icoeeg) -- ([xshift=-0.1cm]icoeeg.west);
+\draw[arr] (ds.east |- 0,0) -- (2.35,0);
+\draw[arr] (ds.east |- 0,-2.6) -- (2.45,-2.6);
+% preprocessing --------------------------------------------------------
+\node[prep] (pe) at (6.6,2.6) {\textbf{EEG preprocessing}\\60 ch, 3 s window\\CNN: $\times$8 down-sample, z-score\\Feat: $\mu$/$\beta$ log-power (Welch)};
+\node[prep] (pm) at (6.6,0) {\textbf{EMG preprocessing}\\6 ch (no reference), 3 s window\\20--450 Hz band-pass + notch\\whole-recording z-score, $\times$8};
+\node[prep] (po) at (6.6,-2.6) {\textbf{EOG preprocessing}\\4 ch + hEOG, vEOG\\band-pass (band chosen on val)\\z-score, 36 window features};
+\draw[arr] (3.95,2.6) -- (pe.west);
+\draw[arr] (4.0,0) -- (pm.west);
+\draw[arr] (3.95,-2.6) -- (po.west);
+% branches -------------------------------------------------------------
+\node[eegc] (b1) at (10.75,3.05) {\textbf{EEG-CNN}\\LMDA-Net};
+\node[eegc] (b2) at (10.75,2.05) {\textbf{EEG-feat}\\logistic regression};
+\node[emgc] (b3) at (10.75,0.5) {\textbf{EMG-CNN}\\LMDA-Net, SMOTE};
+\node[emgc] (b4) at (10.75,-0.5) {\textbf{EMG-feat}\\RMS, MAV, WL, ZC + LR};
+\node[eogc] (b5) at (10.75,-2.6) {\textbf{EOG-feat}\\logistic regression};
+\foreach \p/\b in {pe/b1,pe/b2,pm/b3,pm/b4,po/b5}{\draw[arr] (\p.east) -- (\b.west);}
+% fusion ---------------------------------------------------------------
+\node[fus] (f1) at (14.9,1.1) {\textbf{Stage 1: movement mix}\\$q(c\mid x)=\sum_b v_b\,p_b(c\mid x)$\\(renormalised over movements)};
+\node[fus] (f2) at (14.9,-1.3) {\textbf{Stage 2: Rest gate}\\$P_{\mathrm{Rest}}=\sum_b u_b\,p_b(\mathrm{Rest}\mid x)$};
+\node[draw=violet!60,dashed,rounded corners=4pt,fit=(f1)(f2),inner sep=7pt,label={[violet!60!black]above:\textbf{Weighted decision-level fusion}}] (fbox) {};
+\node[font=\sffamily\scriptsize,violet!60!black,align=center] at (14.9,-2.55) {weights $u,v$ on a 0.1 grid,\\tuned on validation only};
+\foreach \b in {b1,b2,b3,b4,b5}{\draw[arr] (\b.east) -- (fbox.west |- \b.east);}
+\draw[arr] (f1) -- (f2);
+% output / evaluation --------------------------------------------------
+\node[box,fill=red!8,minimum width=3.0cm,minimum height=1.5cm] (out) at (19.2,1.1) {\textbf{Decision}\\class $\in$ movements\\or Rest};
+\node[box,fill=gray!12,minimum width=3.0cm,minimum height=2.6cm] (ev) at (19.2,-1.55) {\textbf{Evaluation}\\split by recording\\balanced accuracy\\vs.\ chance, 95\% CI\\test scored once};
+\draw[arr] (fbox.east |- out) -- (out.west);
+\draw[arr] (out) -- (ev);
+\end{tikzpicture}}
+\caption{Proposed multimodal decoding framework. Three signals from the same trials feed five modality-specific branches (LMDA-Net and logistic regression for EEG and EMG, logistic regression on gaze features for EOG). A two-stage weighted fusion combines the branch probabilities; the weights are tuned on validation recordings only and the test recordings are scored once.}
+\label{fig:overall_architecture}
+\end{figure*}
+
+\subsection{Dataset}
+The framework is developed and evaluated using the publicly available multimodal upper-limb movement dataset of Jeong \textit{et al.}~\cite{Jeong2020,JeongData2020}. It comprises synchronized EEG (60 channels), EMG (7 channels) and EOG (4 channels: left/right horizontal, upper/lower vertical) recordings sampled at 2500 Hz from 25 healthy participants over three recording sessions, during both Real Movement (RM) and Motor Imagery (MI) experiments. Of the eleven movement classes we use three tasks that are relevant to exoskeleton control: \textit{Reaching} (six directions plus a Rest class in RM; six directions in MI), \textit{Twist} (two wrist-twist directions, pronation and supination, plus Rest) and \textit{Multigrasp} (cylindrical, spherical, lumbrical and Rest). RM and MI are treated independently throughout; separate models are trained for each task--paradigm pair. Labels come from the dataset's trigger codes.
+
+\subsection{Evaluation Protocol}
+\label{sec:protocol}
+\textbf{Split.} All branches share one split per task and paradigm, made by \emph{recording}, never by trial. For each subject the three sessions are assigned to train, validation and test by a permutation seeded with $(42,\text{subject})$; subjects with fewer usable recordings are assigned deterministically (Table~\ref{tab:splits}). A subject can therefore appear in more than one split through different sessions, so the protocol is session-held-out, not subject-held-out. Test recordings are never used for any choice.
+
+\textbf{Windows.} A 3~s window (7500 samples) is cut from each trigger position. A trial is kept only if the window fits in the EEG and the EMG recording and survives EEG preprocessing.
+
+\textbf{Metrics.} The primary metric is \emph{balanced accuracy} (mean per-class recall) \cite{Brodersen2010}, whose chance level is $1/K$ for $K$ classes. Plain accuracy is not used for comparison because the Rest class makes up about half of the trials in most tasks, so a constant ``Rest'' predictor scores about 0.50 accuracy. We also report macro-F1, within-movement balanced accuracy (non-Rest trials only) and the ROC AUC of $P(\mathrm{Rest})$ in the supplementary digest.
+
+\textbf{Uncertainty.} We report 95\% percentile bootstrap intervals ($B=2000$, seed 42) that resample test recordings. Each test subject has exactly one test recording per task, so recording-level and subject-level resampling coincide. Differences between methods use paired resampling on the same trials. With 6--14 test recordings per condition the intervals are wide; this is a property of the dataset size and is reflected in every comparison below.
+
+\begin{table}[t]
+\centering
+\caption{Shared recording-level splits (recordings per split) and test-set size.}
+\label{tab:splits}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Task / paradigm} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Test trials} & \textbf{Classes}\\
+\midrule
+Twist, MI          & 22 & 14 & 13 & 2600 & 3 \\
+Twist, RM          & 25 & 10 & 10 & 2001 & 3 \\
+Multigrasp, MI     & 25 & 14 & 14 & 4556 & 4 \\
+Multigrasp, RM     & 25 & 12 & 12 & 3600 & 4 \\
+Reaching, MI       & 21 & 7  & 6  & 1800 & 6 \\
+Reaching, RM       & 23 & 11 & 11 & 6600 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Signal Preprocessing}
+\textit{EEG.} The 60 channels are windowed as above, block-averaged by 8 (312.5~Hz) and z-scored per trial and channel for the convolutional branch. The feature branch uses the continuous recording: log$_{10}$ Welch band power in the $\mu$ (8--13~Hz) and $\beta$ (13--30~Hz) bands per channel (120 features), z-scored per recording.
+
+\textit{EMG.} The dataset has seven EMG channels; the seventh is the reference electrode. We use the six signal electrodes EMG\_1--6 (Section~\ref{sec:emgrobust} explains why and reports the seven-channel results as a sensitivity analysis). The channels are band-pass filtered (20--450~Hz, zero-phase Butterworth) and notch filtered at 50~Hz (Q = 30) over the whole recording, z-scored over the recording, windowed and block-averaged by 8. The feature branch computes RMS, mean absolute value, waveform length and zero crossings per channel (24 features), z-scored per recording. A spectral check on six training recordings found no 50~Hz line in EEG, EMG or EOG, a 60~Hz line in only one of the six, and a 180~Hz peak in all six (Section~\ref{sec:emgrobust}).
+Class imbalance in the EMG CNN training set is handled by SMOTE \cite{Chawla2002}, applied to training data only.
+
+\textit{EOG.} The four channels plus the derived horizontal and vertical channels $\mathrm{hEOG}=L-R$ and $\mathrm{vEOG}=U-D$ are band-pass filtered (zero-phase 4th-order Butterworth; the band is chosen on validation from 0.5--10, 0.5--20 and 0.1--30~Hz) and z-scored over the recording. Six statistics per channel (mean, standard deviation, slope, peak-to-peak, positive and negative area) give 36 window features.
+
+\subsection{Branch Models}
+\textit{LMDA-Net branches (EEG and EMG).} The convolutional branches use the lightweight multi-dimensional attention network LMDA-Net \cite{Miao2023}. A channel-attention stage re-weights the input channels,
+\begin{equation}
+\mathbf{X}_c=\sigma(\mathbf{W}_c\mathbf{X})\odot\mathbf{X},
+\end{equation}
+a depth-attention stage re-weights the temporal feature maps,
+\begin{equation}
+\mathbf{X}_d=\mathbf{A}_d\odot\mathbf{X}_c,
+\end{equation}
+and spatial--temporal separable convolutions followed by pooling and a fully connected softmax layer produce the class probabilities $p(c\mid x)$. The EEG model is trained with AdamW (learning rate $10^{-3}$, batch 64, cosine schedule, 20 epochs) and the EMG model for up to 30 epochs with early stopping (patience 10, best weights restored), both with seed 42.
+
+\textit{Feature branches.} EEG-feat, EMG-feat and EOG-feat are logistic-regression classifiers on the (per-recording z-scored) features above, with a feature scaler added for EOG; for EOG the regularisation $C\in\{0.01,0.1,1,10\}$ is chosen on validation and classes are weighted for balance.
+
+\subsection{Weighted Decision-Level Fusion}
+Let $p_b(\cdot\mid x)$ be the class distribution of branch $b$ with Rest as one class where it exists. Fusion is hierarchical. The movement distribution is a weighted mix over the non-Rest classes, renormalised per branch,
+\begin{equation}
+q(c\mid x)=\sum_b v_b\,\tilde p_b(c\mid x),\qquad \sum_b v_b=1,
+\end{equation}
+and the Rest probability is a separately weighted mix,
+\begin{equation}
+P_{\mathrm{Rest}}(x)=\sum_b u_b\,p_b(\mathrm{Rest}\mid x),\qquad \sum_b u_b=1 .
+\end{equation}
+The fused distribution is $p(\mathrm{Rest}\mid x)=P_{\mathrm{Rest}}$ and $p(c\mid x)=(1-P_{\mathrm{Rest}})\,q(c\mid x)$, and the predicted class is its argmax; there is no separate Rest threshold, so Rest is predicted when $P_{\mathrm{Rest}}>(1-P_{\mathrm{Rest}})\max_c q(c\mid x)$.
+Weights lie on a 0.1 simplex grid and are tuned in two stages on validation data only: $v$ by validation within-movement accuracy (non-Rest trials, with $u$ held uniform), then $u$ by validation balanced accuracy of the full prediction with $v$ fixed, with ties resolved toward the most uniform weights. Tasks without a Rest class (reaching MI) use only $v$. We report a four-branch fusion (EEG-CNN, EEG-feat, EMG-CNN, EMG-feat) and a five-branch fusion that adds EOG-feat.
+
+\begin{table*}[t]
+\centering
+\caption{Test balanced accuracy of every branch and of the two fusions, with the chance level of each task. Real movement (RM) and motor imagery (MI); 95\% bootstrap intervals for each entry are in Fig.~\ref{fig:results}. Best value per row in bold. $^\dagger$EOG-feat and the fusions on reaching MI are scored on the 1{,}500 trials with EOG available (one damaged EOG recording excluded); the EEG and EMG branches use all 1{,}800 trials, and the four-branch fusion scores 0.200 on the full set. The EMG branches use the six signal electrodes (reference excluded); the seven-channel results are in Table~\ref{tab:sens}.}
+\label{tab:main}
+\small
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Paradigm} & \textbf{Task} & \textbf{Chance} & \textbf{EEG-CNN} & \textbf{EEG-feat} & \textbf{EMG-CNN} & \textbf{EMG-feat} & \textbf{EOG-feat} & \textbf{4-branch} & \textbf{5-branch}\\
+\midrule
+\multirow{3}{*}{RM} & Twist      & 0.333 & 0.386 & 0.496 & 0.479 & 0.512 & 0.443 & 0.582 & \textbf{0.619}\\
+                    & Multigrasp & 0.250 & 0.389 & 0.442 & 0.739 & 0.672 & 0.588 & 0.784 & \textbf{0.805}\\
+                    & Reaching   & 0.143 & 0.143 & 0.201 & 0.528 & 0.415 & 0.225 & 0.556 & \textbf{0.564}\\
+\midrule
+\multirow{3}{*}{MI} & Twist      & 0.333 & 0.435 & 0.441 & 0.334 & 0.334 & 0.486 & 0.484 & \textbf{0.496}\\
+                    & Multigrasp & 0.250 & 0.321 & 0.336 & 0.259 & 0.251 & \textbf{0.519} & 0.360 & 0.516\\
+                    & Reaching   & 0.167 & 0.196 & 0.184 & 0.174 & 0.188 & 0.206$^\dagger$ & 0.205$^\dagger$ & \textbf{0.213}$^\dagger$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_results.pdf}
+\caption{Test balanced accuracy with 95\% bootstrap intervals over test recordings for all branches and both fusions. Dashed red lines mark the chance level of each task. Values are those of Table~\ref{tab:main}.}
+\label{fig:results}
+\end{figure*}
+
+\section{Results}
+\subsection{Overall Performance}
+Table~\ref{tab:main} and Fig.~\ref{fig:results} summarise the test balanced accuracy of every branch. In real movement the five-branch fusion reaches 0.619 (twist), 0.805 (multigrasp) and 0.564 (reaching), against chance levels of 0.333, 0.250 and 0.143. EMG is the strongest single modality: EMG-CNN and EMG-feat reach 0.739 and 0.672 on multigrasp, and EMG-CNN reaches 0.528 on reaching, while the EEG branches stay below 0.50 (0.143--0.496); the EEG-CNN on reaching RM predicts a single class (0.143, i.e.\ chance).
+
+In motor imagery the picture changes. The EMG branches fall to chance (0.251--0.259 on multigrasp, 0.334 on twist), as expected when no muscle activation is present. The EEG branches are modestly above chance (0.321--0.441 on twist and multigrasp). EOG-feat is the strongest single branch on twist (0.486) and multigrasp (0.519), and the five-branch fusion reaches 0.496 and 0.516 (EOG-feat alone is 0.003 higher on multigrasp). Reaching MI, a six-way task, stays close to chance for all branches (0.174--0.206 against 0.167): with the present data and test size we cannot claim above-chance decoding of six reaching directions from imagery in any modality.
+
+\subsection{Effect of Movement Paradigm}
+Fused accuracy is higher in RM than in MI for all three tasks (0.619 vs.\ 0.496 on twist, 0.805 vs.\ 0.516 on multigrasp, 0.564 vs.\ 0.213 on reaching; Table~\ref{tab:main}), and the \emph{identity} of the best modality changes with the paradigm (EMG in RM, EOG in MI). This supports training RM and MI models separately.
+
+\subsection{Paired Comparisons}
+Table~\ref{tab:paired} gives paired differences with 95\% intervals. Adding EOG to the four-branch fusion helps clearly on multigrasp MI ($+0.156$) and multigrasp RM ($+0.021$), with intervals excluding zero; the other four conditions show no clear difference (twist MI $+0.012$, twist RM $+0.037$, reaching MI and RM below $0.01$). Within-movement balanced accuracy, which ignores the Rest decision, rises by 0.079 on multigrasp MI and 0.028 on multigrasp RM, so on multigrasp the gain is better direction discrimination and not only Rest handling; on twist RM it does not change ($-0.007$, $[-0.023,0.008]$).
+
+\begin{table}[t]
+\centering
+\caption{Paired test differences in balanced accuracy with 95\% intervals (recording bootstrap). \textbf{A}: 5-branch minus 4-branch. \textbf{B}: 4-branch minus the single branch that was best on validation. Intervals excluding zero in bold.}
+\label{tab:paired}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Condition} & \textbf{A: EOG added} & \textbf{B: fusion vs.\ best branch}\\
+\midrule
+Twist RM      & $+0.037$ $[-0.031, 0.106]$ & \textbf{$+0.103$ $[0.053, 0.155]$}\\
+Multigrasp RM & \textbf{$+0.021$ $[0.009, 0.032]$} & \textbf{$+0.045$ $[0.007, 0.084]$}\\
+Reaching RM   & $+0.008$ $[-0.006, 0.025]$ & \textbf{$+0.027$ $[0.004, 0.053]$}\\
+\midrule
+Twist MI      & $+0.012$ $[-0.002, 0.029]$ & \textbf{$+0.044$ $[0.012, 0.075]$}\\
+Multigrasp MI & \textbf{$+0.156$ $[0.078, 0.234]$} & \textbf{$+0.024$ $[0.003, 0.047]$}\\
+Reaching MI   & $+0.008$ $[-0.023, 0.039]$ & $+0.004$ $[-0.001, 0.009]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where the Fusion Gain Comes From}
+Part of the gain of fusion over the best single branch is a threshold effect. A single branch with a Rest-bias tuned on validation recovers part or all of it (Table~\ref{tab:ablation}). In twist RM and multigrasp MI the best calibrated single branch scores at least as well as the four-branch fusion, so calibration accounts for the whole gain there; on multigrasp MI the calibrated EEG-CNN is clearly better ($-0.123$, $[-0.166,-0.080]$). On twist MI the residual is within noise ($+0.016$). Two conditions keep a clear residual after calibration: multigrasp RM ($+0.096$, $[+0.064,+0.129]$) and, smaller, reaching RM ($+0.027$, $[+0.004,+0.051]$). The calibrated branch is chosen on validation, and we did not isolate the effect of taking the Rest gate from different branches than the movement decision, so the residual is an upper bound on that effect.
+
+\begin{table}[t]
+\centering
+\caption{Decomposition of the four-branch fusion gain on test (balanced accuracy). Gain: fusion minus the uncalibrated validation-best branch. Calibration: the validation-best calibrated single branch (a branch with a validation-tuned Rest bias) minus the uncalibrated validation-best branch; it can be negative when the calibrated branch is a different branch. Residual: fusion minus the calibrated branch. 95\% intervals (subject bootstrap) where available.}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Par.} & \textbf{Task} & \textbf{Gain} & \textbf{Calib.} & \textbf{Residual}\\
+\midrule
+\multirow{3}{*}{RM} & Twist      & $+0.103$ & $+0.140$ & $-0.037$ $[-0.105,+0.026]$\\
+                    & Multigrasp & $+0.045$ & $-0.051$ & $+0.096$ $[+0.064,+0.129]$\\
+                    & Reaching   & $+0.027$ & $+0.001$ & $+0.027$ $[+0.004,+0.051]$\\
+\midrule
+\multirow{2}{*}{MI} & Twist      & $+0.044$ & $+0.027$ & $+0.016$ $[-0.017,+0.057]$\\
+                    & Multigrasp & $+0.024$ & $+0.147$ & $-0.123$ $[-0.166,-0.080]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the EOG Branch Decodes in Imagery}
+EOG-feat is the best single branch in MI although no limb movement is made. To see when the information appears, we trained the EOG branch on three consecutive 1~s sub-windows of the 3~s window (samples $[0,2500)$, $[2500,5000)$ and $[5000,7500)$ after the trigger) and scored it on validation recordings (Table~\ref{tab:cue}). In MI multigrasp, accuracy drops from 0.544 and 0.519 in the first two sub-windows to 0.345 in the third; twist MI shows the same direction (0.457, 0.463, 0.404). The information is concentrated in the first two seconds after the trial trigger. This is consistent with a gaze or blink response time-locked to the start of the trial, not with a sustained motor-imagery signal. The dataset paradigm presents a text cue for 3~s and a 4~s task period \cite{Jeong2020}; the released files only describe the marker as the ``trigger marking time'', and we could not confirm from them whether it marks cue onset or task onset, so we do not claim which event the gaze response follows.
+For multigrasp RM the third sub-window is also weaker (0.391), while twist RM is flat. Because these values are validation scores from a single run, we treat the pattern as evidence for a hypothesis, not as proof.
+
+\begin{table}[t]
+\centering
+\caption{EOG-feat validation balanced accuracy on three consecutive 1~s sub-windows of the 3~s window, and on the full window. Sub-windows start at the trigger.
+}
+\label{tab:cue}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Par.} & \textbf{Task} & \textbf{Win.\ 1} & \textbf{Win.\ 2} & \textbf{Win.\ 3} & \textbf{Full}\\
+\midrule
+\multirow{3}{*}{MI} & Twist      & 0.457 & 0.463 & 0.404 & 0.470\\
+                    & Multigrasp & 0.544 & 0.519 & 0.345 & 0.562\\
+                    & Reaching   & 0.241 & 0.199 & 0.187 & 0.237\\
+\midrule
+\multirow{3}{*}{RM} & Twist      & 0.406 & 0.415 & 0.423 & 0.409\\
+                    & Multigrasp & 0.525 & 0.522 & 0.391 & 0.479\\
+                    & Reaching   & 0.219 & 0.232 & 0.195 & 0.232\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explainability}
+\label{sec:xai}
+We explain the two model families differently. For the convolutional branches we compute Grad-CAM saliency \cite{Selvaraju2017} at the last layer that keeps a channel$\times$time map, averaged per true class, and inspect the learned attention weights. For the feature branches we use SHAP \cite{Lundberg2017}, which is exact for the linear EOG-feat model, and LIME \cite{Ribeiro2016} on individual trials as a cross-check. All explanations use validation recordings, so none is tuned on test data. Each reloaded model reproduced its saved validation predictions (maximum difference $2.4\times10^{-7}$). The EMG explanations were computed on the first, seven-channel EMG-CNN, before the six-channel re-run. We show the best case for each family: the EEG-CNN on multigrasp MI, the EMG-CNN on multigrasp RM, and the EOG-feat on twist and multigrasp MI (Fig.~\ref{fig:xai}).
+
+\textit{EEG.} The EEG-CNN explanation describes a weak model: on the 4500 validation trials of multigrasp MI it classifies almost only Rest correctly (2337 of 2350 Rest trials; 0 of 700 spherical, 108 of 750 cylindrical, 134 of 700 lumbrical). Its Grad-CAM maps are diffuse (Fig.~\ref{fig:xai}a). Attribution is highest over prefrontal, frontal and temporal channels and is no larger over central (sensorimotor) channels than over occipital ones. Prefrontal channels are where eye movements leak into EEG, so this is compatible with ocular contamination but does not prove it; we did not remove ocular artefacts from the EEG.
+
+\textit{EMG.} The EMG-CNN on multigrasp RM (validation accuracy 0.715) attributes lumbrical grasps broadly to channels EMG\_1--5 and to the reference channel, spherical grasps to EMG\_6, and Rest to EMG\_4 and the reference channel (Fig.~\ref{fig:xai}b). The reference channel (EMG\_Ref in the dataset readme) therefore carries attribution comparable to the signal electrodes. The learned channel-attention weights are close to 0.5 for every class (0.4997--0.5008), so the attention layer is not selecting channels.
+
+\textit{EOG.} The strongest SHAP features are horizontal-EOG statistics (multigrasp MI: hEOG std 0.187, left-horizontal positive area 0.140; twist MI: left-horizontal std 0.305, upper-vertical negative area 0.288). Summed over channels, horizontal channels carry about 69\% of the attribution in multigrasp MI and about 52\% in twist MI (Fig.~\ref{fig:xai}c). This agrees with a gaze-shift response rather than a movement-specific signal.
+
+\textit{LIME cross-check.} On three validation trials per task, LIME and SHAP agree on the importance ranking (Spearman correlation of absolute values 0.57--0.82; 2--4 of the top five features shared) but not reliably on direction (signed correlation $-0.58$ to $0.55$). LIME explains the class probability and SHAP the logit, so they are not on the same scale, and we treat SHAP as the primary explanation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{xai_gradcam.pdf}
+\caption{Explanations on validation recordings. (a) EEG-CNN, multigrasp MI: time-mean Grad-CAM per true class, averaged over scalp regions (60 channels grouped into 8 regions). (b) EMG-CNN, multigrasp RM: time-mean Grad-CAM per channel and class; Ref is the reference channel. (c) EOG-feat: sum of mean $|$SHAP$|$ per channel for twist MI and multigrasp MI (h = horizontal, v = vertical, L/R = left/right, U/D = upper/lower).}
+\label{fig:xai}
+\end{figure*}
+
+\subsection{Robustness of the EMG Branch}
+\label{sec:emgrobust}
+Two properties of the EMG pipeline were checked on training and validation data only. First, the mains frequency: in six training recordings spread over tasks and subjects there is no 50~Hz line in any modality (EEG and EOG show a 11--13~dB dip there, already present in the source files), a 60~Hz line in only one recording, and a 180~Hz peak in all six, so the 50~Hz notch applied to EMG is effectively inactive. Adding a 60~Hz notch changes the validation balanced accuracy of EMG-feat by at most 0.012 (Table~\ref{tab:emgrobust}). Second, the seventh EMG channel is the reference electrode, not a signal. Dropping it changes EMG-feat by less than 0.02 in five of six conditions and lowers twist RM by 0.033, and Grad-CAM gives it attribution comparable to the signal electrodes (Fig.~\ref{fig:xai}b). For the EMG-CNN on multigrasp RM, the six-channel model reached 0.712 on validation against 0.640 for the seven-channel model, which stopped early (best epoch 7 of 17); a seven-channel control trained for the same 30 epochs reached 0.672, so a gap of about 0.04 remains after matching training length (one seed per arm, epoch-to-epoch swings of 0.15--0.2).
+
+On this evidence we declared the six-electrode EMG branches the main pipeline and re-ran both EMG branches and all fusions with the same recipe, seed and fusion code (the validation-only fusion weights were re-tuned). The first, seven-channel pipeline had already been scored on the test set, so the test set was scored twice for every EMG-dependent entry; the six-channel run is a declared second look and the results reported in Table~\ref{tab:main} are from it. Table~\ref{tab:sens} gives both. The five-branch fusion changes by at most 0.012 in every condition and no interval excludes zero. The four-branch fusion changes more in two imagery conditions (twist MI $+0.056$, multigrasp MI $-0.078$); EMG is at chance there, so the validation tuning of its fusion weights is unstable, which is the most likely cause. On multigrasp RM the six-channel EMG-CNN is higher on test ($0.739$ vs.\ $0.689$, $+0.050$, $[-0.000,+0.101]$) while EMG-feat is lower ($-0.014$, $[-0.025,-0.005]$).
+
+\begin{table}[t]
+\centering
+\caption{EMG-feat validation balanced accuracy: all seven channels (the first pipeline), six channels without the reference electrode (the main pipeline), and six channels plus an additional 60~Hz notch.}
+\label{tab:emgrobust}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Par.} & \textbf{Task} & \textbf{7 ch.} & \textbf{6 ch.} & \textbf{6 ch.\ + 60 Hz}\\
+\midrule
+\multirow{3}{*}{RM} & Twist      & 0.540 & 0.507 & 0.507\\
+                    & Multigrasp & 0.694 & 0.696 & 0.694\\
+                    & Reaching   & 0.420 & 0.416 & 0.415\\
+\midrule
+\multirow{3}{*}{MI} & Twist      & 0.336 & 0.337 & 0.337\\
+                    & Multigrasp & 0.255 & 0.255 & 0.256\\
+                    & Reaching   & 0.171 & 0.178 & 0.182\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Sensitivity to the EMG reference electrode: test balanced accuracy of the fusions with seven EMG channels (first, frozen pipeline) and six (main pipeline), and the paired difference (six minus seven) with a 95\% recording-bootstrap interval. Reaching MI is on the 1{,}500 trials with EOG for the 5-branch fusion and on all 1{,}800 for the 4-branch fusion.}
+\label{tab:sens}
+\small
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{4-branch}} & \multicolumn{3}{c}{\textbf{5-branch}}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Par.} & \textbf{Task} & \textbf{7 ch.} & \textbf{6 ch.} & \textbf{Diff.} & \textbf{7 ch.} & \textbf{6 ch.} & \textbf{Diff.}\\
+\midrule
+\multirow{3}{*}{RM} & Twist      & 0.581 & 0.582 & $+0.001$ $[-0.040,0.035]$ & 0.607 & 0.619 & $+0.012$ $[-0.045,0.070]$\\
+                    & Multigrasp & 0.763 & 0.784 & $+0.022$ $[-0.004,0.051]$ & 0.793 & 0.805 & $+0.012$ $[-0.012,0.038]$\\
+                    & Reaching   & 0.556 & 0.556 & $+0.000$ $[-0.018,0.016]$ & 0.566 & 0.564 & $-0.002$ $[-0.027,0.022]$\\
+\midrule
+\multirow{3}{*}{MI} & Twist      & 0.428 & 0.484 & $+0.056$ $[0.022,0.092]$ & 0.498 & 0.496 & $-0.002$ $[-0.021,0.016]$\\
+                    & Multigrasp & 0.438 & 0.360 & $-0.078$ $[-0.112,-0.049]$ & 0.525 & 0.516 & $-0.008$ $[-0.018,0.000]$\\
+                    & Reaching   & 0.196 & 0.200 & $+0.004$ $[-0.001,0.009]$ & 0.203 & 0.213 & $+0.009$ $[-0.001,0.019]$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Comparison with the Literature}
+\label{sec:sota}
+Table~\ref{tab:sota} places our results next to the studies discussed above. The comparison is for context, not ranking: the tasks, signals and metrics differ, and the abstracts we reviewed do not state whether trials from one recording are shared between training and test data. Our numbers are balanced accuracies under a session-held-out split, so they are not directly comparable to the plain accuracies reported elsewhere. As an indication of how much the protocol matters, our earlier random trial-level split with 4~s windows gave EMG accuracies of 0.728, 0.688 and 0.806 (reaching, twist, multigrasp RM), against 0.664, 0.587 and 0.762 for the EMG-CNN under the present protocol (plain test accuracy, seven-channel pipeline, 3~s windows, so a like-for-like comparison of plain accuracies); window length also changed, so the whole gap should not be attributed to the split. The baseline released with the dataset \cite{Jeong2020} classifies the movement classes of each task without a Rest class: mean accuracy over the 25 subjects is 0.22--0.23 for six reaching directions, 0.43--0.53 for three grasps and 0.58--0.60 for two twists, across the three sessions and both paradigms. These are plain accuracies on different class sets (our tasks include Rest), so they are not comparable to Table~\ref{tab:main}; the closest like-for-like figure is six-way reaching MI, where our fusion scores 0.213 against a baseline of about 0.23.
+
+\begin{table*}[t]
+\centering
+\caption{Context table: published results on related tasks and this work. Metrics and protocols differ; rows are not ranked. ``--'' = not stated in the sources we reviewed.}
+\label{tab:sota}
+\small
+\begin{tabular}{p{2.6cm}p{2.0cm}p{4.2cm}p{2.7cm}p{4.3cm}}
+\toprule
+\textbf{Study} & \textbf{Signals} & \textbf{Task / data} & \textbf{Reported result} & \textbf{Protocol note}\\
+\midrule
+Liyanage et al.~\cite{Liyanage2025} & EEG & same-limb MI, 4 classes & 54.07\% accuracy & --\\
+Bibb{\`o} et al.~\cite{Bibbo2026} & EEG, EMG & gesture classification, passive exoskeleton & $\approx$90\% accuracy & real-time inference; split --\\
+Kumar et al.~\cite{Kumar2026} & EEG, EMG & MI, robotic hand exoskeleton & 96.40\% accuracy & --\\
+Zheng et al.~\cite{Zheng2026} & EEG, EMG & public multimodal upper-limb dataset & 93.17\% accuracy & --\\
+Jeong et al.~\cite{Jeong2020} & EEG & this dataset; movement classes only (6 reaching, 3 grasp, 2 twist), no Rest & accuracy, mean over 25 subjects and RM/MI: reaching 0.22--0.23 (chance 0.167), grasp 0.43--0.53 (0.333), twist 0.58--0.60 (0.500) & per-session baseline; split details not in the released file\\
+\textbf{This work (RM)} & EEG, EMG, EOG & Jeong dataset: twist / multigrasp / reaching & \textbf{0.619 / 0.805 / 0.564} balanced acc.\ (chance 0.333 / 0.250 / 0.143) & session-held-out, test scored once\\
+\textbf{This work (MI)} & EEG, EMG, EOG & Jeong dataset: twist / multigrasp / reaching & \textbf{0.496 / 0.516 / 0.213} balanced acc.\ (chance 0.333 / 0.250 / 0.167) & session-held-out, test scored once; EOG gain is trial-locked\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Why Fusion Is Necessary}
+\label{sec:why}
+The data give four reasons, and one caveat.
+
+\textit{1. No single modality is best in every condition.} EMG is the strongest branch in RM (0.739 on multigrasp, 0.528 on reaching) and falls to chance in MI, where EOG is strongest (0.486 twist, 0.519 multigrasp; Table~\ref{tab:main}). A system built on one modality would fail in one of the two use cases.
+
+\textit{2. The best branch is task-dependent, so it has to be selected.} On validation the best single branch is EEG-feat for twist MI and multigrasp MI, EMG-CNN for twist RM, multigrasp RM and reaching RM, and EEG-CNN for reaching MI. A fusion needs no such per-task choice.
+
+\textit{3. Fusion beats the validation-selected branch where it matters.} In five of six conditions the four-branch fusion exceeds the best branch with intervals excluding zero: $+0.103$ (twist RM), $+0.045$ (multigrasp RM), $+0.027$ (reaching RM), $+0.044$ (twist MI) and $+0.024$ (multigrasp MI), Table~\ref{tab:paired}. Adding EOG gives a further $+0.156$ on multigrasp MI and $+0.021$ on multigrasp RM.
+
+\textit{4. The five-branch fusion is at or above every single branch in the test point estimates in five of six conditions} and 0.003 below EOG-feat in the sixth (multigrasp MI, 0.516 vs.\ 0.519; Table~\ref{tab:main}).
+
+\textit{Caveat.} A large part of the gain is Rest-threshold calibration (Table~\ref{tab:ablation}). A gain from \emph{combining different information}, beyond what a calibrated single branch achieves, is clear for multigrasp RM ($+0.096$) and small for reaching RM ($+0.027$), and absent in the other conditions; on multigrasp MI a calibrated EEG-CNN beats the four-branch fusion. Fusion is therefore necessary mainly because the best modality changes with the paradigm and because it removes the need to pick a branch, and in two conditions because the branches carry complementary information.
+
+\subsection{What the EOG Result Means for Control}
+EOG is the strongest modality in imagery, but its information appears within two seconds of the trial trigger (Table~\ref{tab:cue}). If this reflects a trial-locked gaze response, it is a legitimate \emph{channel} for a gaze-directed command interface, but it should not be reported as decoded motor intent. A deployed system would need a protocol where eye movements are not tied to the trial structure. EEG may also contain eye-movement artefacts that carry the same signal; we did not remove ocular artefacts from the EEG, so the effect of eye leakage on the EEG branches is untested.
+
+\subsection{Limitations}
+Test sets contain 6--14 recordings per condition, so confidence intervals are wide and several differences are not resolved. The protocol is session-held-out, not subject-held-out; subject-independent performance is not measured. One seed was used per branch. Of the 450 recordings per modality, 275 are in the splits (only recordings with both an EEG and an EMG file are used), and one reaching MI EOG test recording is damaged in the public archive, so EOG results on reaching MI use 1{,}500 of 1{,}800 trials. One subject's first-session twist MI and RM recordings are a single continuous file; both are in the training split. The seventh EMG channel is the reference electrode in the dataset readme; the main results exclude it. The first, seven-channel pipeline was scored on the test set before this choice was made, so the test set was scored twice for EMG-dependent entries (Table~\ref{tab:sens}); the six-channel pipeline was declared before it was run, and the differences are small for the five-branch fusion. The six-channel and seven-channel EMG-CNN comparison uses one seed. A 180~Hz line, present in all six recordings checked, was not notched. Results are offline; closed-loop exoskeleton control was not evaluated.
+
+\section{Conclusion and Future Work}
+\subsection{Conclusion}
+We built a lightweight EEG--EMG--EOG decoder from five modality-specific branches and a two-stage weighted decision-level fusion, and evaluated it on the Jeong dataset with a recording-level split, chance-referenced balanced accuracy, bootstrap intervals and a single test scoring. The five-branch fusion reaches balanced accuracies of 0.619, 0.805 and 0.564 in real movement and 0.496, 0.516 and 0.213 in motor imagery for twist, multigrasp and reaching. EMG dominates real movement, EOG dominates imagery, and fusion removes the need to choose between them. A large part of the fusion gain over the best single branch is Rest-threshold calibration; a gain beyond calibration is clear for multigrasp and, smaller, reaching in real movement. EOG's strength in imagery is concentrated shortly after the trial trigger and should be read as a gaze response, not decoded motor intent. Six-way reaching imagery is not decoded above chance by any branch.
+
+\subsection{Future Work}
+Next steps are (i) subject-held-out evaluation and multiple seeds with grouped cross-validation over recordings, to tighten the confidence intervals; (ii) removing ocular artefacts from EEG using the EOG channels and re-testing the EEG branches; (iii) training on real movement and testing on imagery; (iv) a protocol in which gaze is not tied to the trial structure; and (v) real-time, low-latency inference and integration with an upper-limb exoskeleton, first in simulation and then on a physical prototype. Adaptive, confidence-aware fusion and user-in-the-loop recalibration are further directions.
+
+\section{Acknowledgment}
+We hereby acknowledge the support of the Computer Science Engineering Department, Thapar Institute of Engineering Technology, Patiala, Punjab, for providing the facility.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
